@@ -47,17 +47,17 @@
                         }
                     },
                     boxShadow: {
-                        'neon-cyan': '0 0 28px rgba(0, 212, 255, 0.35)',
-                        'neon-violet': '0 0 36px rgba(139, 92, 246, 0.42)',
-                        'neon-gold': '0 0 24px rgba(250, 204, 21, 0.32)',
-                        'glass-deep': '0 22px 56px rgba(0, 0, 0, 0.65)',
+                        'neon-cyan': '0 0 28px rgba(0, 212, 255, 0.38)',
+                        'neon-violet': '0 0 38px rgba(139, 92, 246, 0.45)',
+                        'neon-gold': '0 0 26px rgba(250, 204, 21, 0.35)',
+                        'glass-deep': '0 24px 60px rgba(0, 0, 0, 0.7)',
                     }
                 }
             }
         }
     </script>
 
-    <!-- Styles personnalisés : Glassmorphism, Bordures Néon Animées, Typewriter, 3D Tilt & Spotlight -->
+    <!-- Styles Premium : Studio Preloader, Aurora, Film Grain, Kinetic Typography, 3D Tilt, Energy Beam -->
     <style>
         :root {
             --bg-deep: #050816;
@@ -75,7 +75,61 @@
             overflow-x: hidden;
         }
 
-        /* 1. Barre de progression de lecture néon en haut de l'écran */
+        /* 0. Rideau Cinématique d'entrée (650ms, ultra-fluide) */
+        #studio-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: radial-gradient(circle at 50% 45%, #0d1536 0%, #050816 70%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+        }
+
+        #studio-preloader.is-done {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-scanline {
+            width: 190px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 18px;
+        }
+
+        .preloader-scanline::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 55%;
+            background: linear-gradient(90deg, transparent, #00d4ff, #facc15, transparent);
+            animation: preloaderSweep 0.7s ease-in-out infinite;
+        }
+
+        @keyframes preloaderSweep {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(220%); }
+        }
+
+        /* 1. Grain Cinéma subtil sur tout l'écran */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* 2. Barre de progression de lecture néon */
         #scroll-progress {
             position: fixed;
             top: 0;
@@ -85,8 +139,8 @@
             z-index: 120;
             background: linear-gradient(90deg, #00d4ff, #8b5cf6, #a855f7, #facc15, #00d4ff);
             background-size: 220% 100%;
-            animation: gradientSlide 3.5s linear infinite;
-            box-shadow: 0 0 14px rgba(0, 212, 255, 0.85);
+            animation: gradientSlide 3.2s linear infinite;
+            box-shadow: 0 0 16px rgba(0, 212, 255, 0.9);
             transition: width 0.08s ease-out;
             pointer-events: none;
         }
@@ -96,7 +150,7 @@
             100% { background-position: 220% 50%; }
         }
 
-        /* 2. Canvas réseau de particules neurales */
+        /* 3. Canvas réseau de particules neurales + Aurora animée */
         #neural-canvas {
             position: fixed;
             inset: 0;
@@ -106,19 +160,34 @@
             pointer-events: none;
         }
 
-        /* 3. Halo lumineux suivant le curseur (desktop) */
+        .aurora-orb {
+            animation: auroraDrift 16s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        .aurora-orb-delay {
+            animation: auroraDrift 21s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(38px, -28px, 0) scale(1.09); }
+            100% { transform: translate3d(-24px, 32px, 0) scale(0.95); }
+        }
+
+        /* 4. Halo lumineux suivant le curseur */
         #cursor-spotlight {
             position: fixed;
-            width: 560px;
-            height: 560px;
+            width: 600px;
+            height: 600px;
             border-radius: 9999px;
             pointer-events: none;
             z-index: 1;
             background: radial-gradient(
                 circle,
-                rgba(0, 212, 255, 0.14) 0%,
-                rgba(139, 92, 246, 0.09) 38%,
-                rgba(250, 204, 21, 0.03) 58%,
+                rgba(0, 212, 255, 0.16) 0%,
+                rgba(139, 92, 246, 0.11) 36%,
+                rgba(250, 204, 21, 0.04) 56%,
                 transparent 72%
             );
             transform: translate(-50%, -50%);
@@ -127,20 +196,35 @@
             mix-blend-mode: screen;
         }
 
-        /* Grille futuriste subtile */
+        /* Grille futuriste avec fondu radial */
         .bg-cyber-grid {
-            background-size: 50px 50px;
+            background-size: 52px 52px;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
         }
 
-        /* Cartes Glassmorphism avec reflet au survol */
+        /* Flottement doux des badges télémétriques Hero */
+        .float-slow {
+            animation: floatY 5.2s ease-in-out infinite;
+        }
+        .float-slow-alt {
+            animation: floatY 6.4s ease-in-out 1.1s infinite;
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+
+        /* Cartes Glassmorphism Premium avec reflet curseur */
         .glass-card {
             position: relative;
-            background: rgba(11, 16, 38, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: linear-gradient(155deg, rgba(16, 23, 52, 0.78), rgba(8, 12, 30, 0.86));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.09);
             transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             transform-style: preserve-3d;
@@ -153,9 +237,9 @@
             inset: 0;
             border-radius: inherit;
             background: radial-gradient(
-                440px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(0, 212, 255, 0.16),
-                rgba(168, 85, 247, 0.09) 44%,
+                460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(0, 212, 255, 0.19),
+                rgba(168, 85, 247, 0.11) 42%,
                 transparent 74%
             );
             opacity: 0;
@@ -169,8 +253,8 @@
         }
 
         .glass-card:hover {
-            border-color: rgba(0, 212, 255, 0.45);
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 0 28px rgba(0, 212, 255, 0.18);
+            border-color: rgba(0, 212, 255, 0.48);
+            box-shadow: 0 24px 58px rgba(0, 0, 0, 0.68), 0 0 34px rgba(0, 212, 255, 0.2);
         }
 
         .glass-card > * {
@@ -191,7 +275,7 @@
                 linear-gradient(180deg, rgba(18, 25, 56, 0.94), rgba(5, 8, 22, 0.98)) padding-box,
                 conic-gradient(from var(--border-angle), #00d4ff, #8b5cf6, #a855f7, #facc15, #00d4ff) border-box;
             border: 2px solid transparent;
-            animation: rotateNeonBorder 5.5s linear infinite;
+            animation: rotateNeonBorder 5s linear infinite;
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
             transform-style: preserve-3d;
         }
@@ -200,38 +284,58 @@
             to { --border-angle: 360deg; }
         }
 
-        /* Maquette smartphone 9:16 avec bordure néon dynamique */
+        /* Maquette Smartphone 9:16 Luxe avec reflet spéculaire */
         .phone-frame {
             position: relative;
             background:
-                linear-gradient(160deg, rgba(22, 31, 70, 0.96) 0%, rgba(11, 16, 38, 0.98) 55%, rgba(5, 8, 22, 1) 100%) padding-box,
-                conic-gradient(from var(--border-angle), rgba(0, 212, 255, 0.8), rgba(139, 92, 246, 0.75), rgba(250, 204, 21, 0.45), rgba(0, 212, 255, 0.8)) border-box;
+                linear-gradient(160deg, rgba(24, 34, 76, 0.97) 0%, rgba(11, 16, 38, 0.99) 55%, rgba(5, 8, 22, 1) 100%) padding-box,
+                conic-gradient(from var(--border-angle), rgba(0, 212, 255, 0.88), rgba(139, 92, 246, 0.8), rgba(250, 204, 21, 0.55), rgba(0, 212, 255, 0.88)) border-box;
             border: 2px solid transparent;
-            animation: rotateNeonBorder 8s linear infinite;
+            animation: rotateNeonBorder 7.5s linear infinite;
             box-shadow:
-                0 24px 60px rgba(0, 0, 0, 0.75),
-                0 0 32px rgba(0, 212, 255, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+                0 28px 66px rgba(0, 0, 0, 0.8),
+                0 0 36px rgba(0, 212, 255, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
             transition: box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
             transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .phone-frame::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -130%;
+            width: 65%;
+            height: 180%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+            transform: rotate(22deg);
+            transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .phone-frame:hover::after {
+            left: 165%;
         }
 
         .phone-frame:hover {
             box-shadow:
-                0 30px 68px rgba(0, 0, 0, 0.8),
-                0 0 44px rgba(139, 92, 246, 0.38),
-                0 0 26px rgba(0, 212, 255, 0.26),
-                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+                0 34px 76px rgba(0, 0, 0, 0.86),
+                0 0 48px rgba(139, 92, 246, 0.44),
+                0 0 30px rgba(0, 212, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
 
-        /* Boutons CTA Néon avec reflet lumineux */
+        /* Boutons CTA Néon + Effet Magnétique */
         .btn-neon {
             position: relative;
             overflow: hidden;
             background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 52%, #a855f7 100%);
             background-size: 200% 200%;
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: background-position 0.4s ease, box-shadow 0.35s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 10px 32px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+            will-change: transform;
         }
 
         .btn-neon::after {
@@ -241,7 +345,7 @@
             left: -130%;
             width: 75%;
             height: 200%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
             transform: skewX(-24deg);
             transition: left 0.65s ease;
             pointer-events: none;
@@ -249,8 +353,7 @@
 
         .btn-neon:hover {
             background-position: 100% 50%;
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 14px 42px rgba(0, 212, 255, 0.45), 0 0 28px rgba(168, 85, 247, 0.5);
+            box-shadow: 0 16px 46px rgba(0, 212, 255, 0.5), 0 0 32px rgba(168, 85, 247, 0.55);
         }
 
         .btn-neon:hover::after {
@@ -258,24 +361,38 @@
         }
 
         .btn-neon:active {
-            transform: scale(0.97);
+            transform: scale(0.97) !important;
         }
 
-        /* Curseur néon clignotant pour l'effet Typewriter */
+        /* Sélecteur de langue FR / EN */
+        .lang-switch-btn.active {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(139, 92, 246, 0.5));
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+        }
+
+        /* Curseur Laser Cinétique pour Hero Hook & Titres */
         .type-cursor {
             display: inline-block;
-            width: 3px;
-            height: 0.9em;
+            width: 3.5px;
+            height: 0.92em;
             margin-left: 5px;
-            vertical-align: -0.08em;
-            background: linear-gradient(180deg, #00d4ff, #facc15);
-            box-shadow: 0 0 12px #00d4ff;
+            vertical-align: -0.1em;
+            background: linear-gradient(180deg, #00d4ff 0%, #facc15 100%);
+            box-shadow: 0 0 14px #00d4ff, 0 0 24px rgba(250, 204, 21, 0.65);
             border-radius: 2px;
-            animation: blinkCursor 0.78s steps(2, start) infinite;
+            animation: blinkCursor 0.72s steps(2, start) infinite;
         }
 
         .type-cursor.cursor-done {
-            animation: blinkCursor 0.9s steps(2, start) 3 forwards, fadeOutCursor 0.45s ease 2.8s forwards;
+            animation: blinkCursor 0.85s steps(2, start) 2 forwards, fadeOutCursor 0.45s ease 1.8s forwards;
+        }
+
+        .cipher-glyph {
+            color: #00d4ff;
+            text-shadow: 0 0 12px rgba(0, 212, 255, 0.9);
+            font-family: "JetBrains Mono", monospace;
+            opacity: 0.9;
         }
 
         @keyframes blinkCursor {
@@ -290,11 +407,11 @@
         /* Révélations fluides au scroll */
         .reveal-kinetic {
             opacity: 0;
-            transform: translateY(28px) scale(0.985);
-            filter: blur(5px);
-            transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(30px) scale(0.985);
+            filter: blur(6px);
+            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .reveal-kinetic.is-visible {
@@ -303,11 +420,53 @@
             filter: blur(0);
         }
 
+        /* Faisceau d'énergie animé dans la section Méthode */
+        .energy-beam {
+            position: relative;
+            overflow: hidden;
+        }
+        .energy-beam::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -25%;
+            width: 28%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00d4ff, #facc15, #a855f7, transparent);
+            box-shadow: 0 0 18px #00d4ff;
+            animation: energyFlow 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes energyFlow {
+            0% { left: -30%; }
+            100% { left: 115%; }
+        }
+
+        /* Barres de comparaison animées au scroll */
+        .compare-bar-fill {
+            width: 0%;
+            transition: width 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Accordéon FAQ fluide */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            color: #00d4ff;
+        }
+
         /* Marquee infini */
         .marquee-track {
             display: flex;
             width: max-content;
-            animation: marqueeScroll 28s linear infinite;
+            animation: marqueeScroll 26s linear infinite;
         }
 
         .marquee-container:hover .marquee-track {
@@ -321,10 +480,10 @@
 
         /* Boutons radio Durée stylisés */
         .duration-radio input:checked + span {
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(139, 92, 246, 0.45));
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.28), rgba(139, 92, 246, 0.48));
             border-color: #00d4ff;
             color: #ffffff;
-            box-shadow: 0 0 22px rgba(0, 212, 255, 0.32), inset 0 0 0 1px rgba(250, 204, 21, 0.4);
+            box-shadow: 0 0 24px rgba(0, 212, 255, 0.35), inset 0 0 0 1px rgba(250, 204, 21, 0.45);
         }
 
         /* Toast de confirmation */
@@ -345,16 +504,43 @@
                 box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 0 24px rgba(0, 212, 255, 0.45);
             }
             50% {
-                box-shadow: 0 0 0 14px rgba(16, 185, 129, 0), 0 0 36px rgba(0, 212, 255, 0.78);
+                box-shadow: 0 0 0 15px rgba(16, 185, 129, 0), 0 0 38px rgba(0, 212, 255, 0.8);
             }
         }
 
         .wa-float-pulse {
             animation: waPulseGlow 2.4s ease-in-out infinite;
         }
+
+        /* Indicateur REC clignotant dans les démos */
+        @keyframes recBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        .rec-dot {
+            animation: recBlink 1.3s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-neon-500 selection:text-white relative">
+
+    <!-- Rideau Cinématique Studio (se dissipe automatiquement en 650ms) -->
+    <div id="studio-preloader" aria-hidden="true">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-400 via-neon-500 to-neon-400 shadow-neon-cyan flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </div>
+            <span class="font-display font-bold text-2xl tracking-tight text-white">
+                CRÉATIVE <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-neon-400">AD</span>
+            </span>
+        </div>
+        <div class="preloader-scanline"></div>
+    </div>
+
+    <!-- Grain Cinéma Subtil -->
+    <div class="film-grain" aria-hidden="true"></div>
 
     <!-- Barre de progression de lecture néon tout en haut -->
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -365,17 +551,17 @@
     <!-- Halo lumineux subtil suivant le curseur (desktop) -->
     <div id="cursor-spotlight" aria-hidden="true"></div>
 
-    <!-- Lueurs d'ambiance fixes en arrière-plan -->
+    <!-- Lueurs Aurora animées en arrière-plan -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div class="absolute -top-44 -left-32 w-[30rem] h-[30rem] bg-neon-500/20 rounded-full blur-[150px]"></div>
-        <div class="absolute top-1/3 -right-36 w-[34rem] h-[34rem] bg-electric-400/15 rounded-full blur-[155px]"></div>
-        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-gold-400/[0.06] rounded-full blur-[145px]"></div>
+        <div class="aurora-orb absolute -top-44 -left-32 w-[34rem] h-[34rem] bg-neon-500/20 rounded-full blur-[150px]"></div>
+        <div class="aurora-orb-delay absolute top-1/3 -right-36 w-[38rem] h-[38rem] bg-electric-400/16 rounded-full blur-[160px]"></div>
+        <div class="aurora-orb absolute bottom-0 left-1/4 w-[30rem] h-[30rem] bg-gold-400/[0.07] rounded-full blur-[145px]"></div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- 1. NAVBAR STICKY ÉLÉGANTE                                 -->
+    <!-- 1. NAVBAR STICKY ÉLÉGANTE + SÉLECTEUR FR / EN             -->
     <!-- ========================================================= -->
-    <header class="fixed top-0 inset-x-0 z-50 bg-midnight-950/80 backdrop-blur-2xl border-b border-white/10">
+    <header class="fixed top-0 inset-x-0 z-50 bg-midnight-950/75 backdrop-blur-2xl border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo CRÉATIVE AD -->
@@ -391,7 +577,7 @@
                         <span class="font-display font-bold text-xl tracking-tight text-white leading-none">
                             CRÉATIVE <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-400 via-electric-300 to-neon-400">AD</span>
                         </span>
-                        <span class="text-[10px] font-mono font-bold tracking-[0.2em] text-gold-400 uppercase mt-1">
+                        <span data-i18n="brandTagline" class="text-[10px] font-mono font-bold tracking-[0.2em] text-gold-400 uppercase mt-1">
                             PUBLICITÉS VIDÉO IA
                         </span>
                     </div>
@@ -399,16 +585,28 @@
 
                 <!-- Liens de navigation Desktop -->
                 <nav class="hidden md:flex items-center gap-8" aria-label="Navigation principale">
-                    <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Portfolio</a>
-                    <a href="#methode" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Méthode</a>
-                    <a href="#offres" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Offres</a>
-                    <a href="#commander" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Commander</a>
+                    <a href="#portfolio" data-i18n="navPortfolio" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Portfolio</a>
+                    <a href="#comparatif" data-i18n="navCompare" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Avantages</a>
+                    <a href="#methode" data-i18n="navMethod" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Méthode</a>
+                    <a href="#offres" data-i18n="navOffers" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Offres</a>
+                    <a href="#commander" data-i18n="navOrder" class="text-sm font-medium text-slate-300 hover:text-electric-400 transition-colors">Commander</a>
                 </nav>
 
-                <!-- CTA Navbar + Menu Mobile -->
-                <div class="flex items-center gap-3">
-                    <a href="#commander" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white btn-neon">
-                        <span>Commander &rarr;</span>
+                <!-- Sélecteur FR / EN + CTA Navbar + Menu Mobile -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <div class="inline-flex items-center p-1 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md" role="group" aria-label="Language switcher">
+                        <button type="button" id="lang-btn-fr" onclick="setLanguage('fr')"
+                                class="lang-switch-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-slate-300 hover:text-white transition-all">
+                            FR
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="setLanguage('en')"
+                                class="lang-switch-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-slate-300 hover:text-white transition-all">
+                            EN
+                        </button>
+                    </div>
+
+                    <a href="#commander" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white btn-neon">
+                        <span data-i18n="navCta">Commander &rarr;</span>
                     </a>
 
                     <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
@@ -427,11 +625,12 @@
         <!-- Drawer Mobile -->
         <div id="mobile-drawer" class="md:hidden overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-out bg-midnight-900/95 backdrop-blur-2xl border-b border-white/10">
             <div class="px-4 pt-3 pb-6 space-y-2">
-                <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Portfolio</a>
-                <a href="#methode" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Méthode</a>
-                <a href="#offres" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Offres</a>
-                <a href="#commander" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Commander</a>
-                <a href="#commander" class="mobile-link block mt-3 text-center px-5 py-3.5 rounded-xl font-bold text-white btn-neon">
+                <a href="#portfolio" data-i18n="navPortfolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Portfolio</a>
+                <a href="#comparatif" data-i18n="navCompare" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Avantages</a>
+                <a href="#methode" data-i18n="navMethod" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Méthode</a>
+                <a href="#offres" data-i18n="navOffers" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Offres</a>
+                <a href="#commander" data-i18n="navOrder" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-electric-400">Commander</a>
+                <a href="#commander" data-i18n="navCta" class="mobile-link block mt-3 text-center px-5 py-3.5 rounded-xl font-bold text-white btn-neon">
                     Commander &rarr;
                 </a>
             </div>
@@ -441,10 +640,23 @@
     <main class="relative z-10">
 
         <!-- ========================================================= -->
-        <!-- 2. HERO SECTION PERCUTANTE + STATISTIQUES ANIMÉES         -->
+        <!-- 2. HERO SECTION ULTRA-HOOK CINÉTIQUE + TÉLÉMÉTRIE         -->
         <!-- ========================================================= -->
-        <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 bg-cyber-grid">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden">
+            <!-- Grille Cyber avec masque radial -->
+            <div class="absolute inset-0 bg-cyber-grid pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Badges flottants télémétriques (Desktop uniquement) -->
+            <div class="hidden xl:flex float-slow items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-midnight-900/80 border border-electric-400/30 backdrop-blur-xl shadow-neon-cyan absolute top-36 left-10 pointer-events-none">
+                <span class="w-2 h-2 rounded-full bg-electric-400 rec-dot"></span>
+                <span class="text-[11px] font-mono font-bold text-slate-200 tracking-wider">9:16 &bull; 1080P CINEMA</span>
+            </div>
+            <div class="hidden xl:flex float-slow-alt items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-midnight-900/80 border border-gold-400/35 backdrop-blur-xl shadow-neon-gold absolute top-44 right-10 pointer-events-none">
+                <span class="text-gold-400 text-xs">⚡</span>
+                <span data-i18n="heroFloatPill" class="text-[11px] font-mono font-bold text-gold-400 tracking-wider">LIVRAISON EXPRESS 48H</span>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="max-w-4xl mx-auto text-center">
                     <!-- Badge Néon Doré -->
                     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-midnight-900/90 border border-gold-400/40 backdrop-blur-md mb-8 shadow-neon-gold">
@@ -452,92 +664,97 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-85"></span>
                             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-400"></span>
                         </span>
-                        <span class="text-xs sm:text-sm font-mono font-bold tracking-wide text-gold-400">
-                            PUBLICITÉS VIDÉO IA &bull; FORMAT 9:16 HAUTE CONVERSION
+                        <span data-i18n="heroBadge" class="text-xs sm:text-sm font-mono font-bold tracking-wide text-gold-400">
+                            STUDIO PUBLICITÉ VIDÉO IA &bull; FORMAT 9:16 HAUTE CONVERSION
                         </span>
                     </div>
 
-                    <!-- Titre principal Typewriter -->
-                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-white min-h-[3.3em] sm:min-h-[2.3em]"
-                        aria-label="Des publicités vidéo IA haute conversion sans tournage studio">
-                        <span class="typewriter-target bg-clip-text text-transparent bg-gradient-to-r from-white via-electric-300 to-neon-400"
-                              data-text="Des publicités vidéo IA haute conversion sans tournage studio"
-                              data-speed="28"
-                              data-immediate="true"></span>
+                    <!-- Titre Principal 2-Niveaux : Accroche Fixe + Hook Rotatif Cinétique -->
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.85rem] leading-[1.09] tracking-tight text-white">
+                        <span data-i18n="heroLead" class="block text-white drop-shadow-[0_4px_24px_rgba(255,255,255,0.12)]">
+                            Des publicités vidéo IA qui
+                        </span>
+                        <span class="block mt-2 min-h-[2.35em] sm:min-h-[1.35em]">
+                            <span id="hero-rotator" class="bg-clip-text text-transparent bg-gradient-to-r from-electric-400 via-electric-300 to-neon-400 drop-shadow-[0_0_24px_rgba(0,212,255,0.28)]"></span>
+                            <span class="type-cursor" aria-hidden="true"></span>
+                        </span>
                     </h1>
 
-                    <!-- Sous-titre -->
-                    <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto">
-                        Transformez vos produits e-commerce en créatives cinématographiques pensées pour arrêter le scroll sur <strong class="text-white">Meta Ads</strong>, <strong class="text-white">Instagram Reels</strong> et <strong class="text-white">TikTok</strong> — livrées en <span class="text-gold-400 font-semibold">48h</span>, sans plateau ni acteurs.
+                    <!-- Sous-titre orienté ROI -->
+                    <p data-i18n-html="heroSubtitle" class="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto">
+                        Transformez vos produits e-commerce en créatives cinématographiques pensées pour arrêter le scroll sur <strong class="text-white">Meta Ads</strong>, <strong class="text-white">Instagram Reels</strong> et <strong class="text-white">TikTok</strong> — livrées en <span class="text-gold-400 font-semibold">48h</span>, sans tournage, sans studio ni expédition de colis.
                     </p>
 
-                    <!-- Boutons CTA Hero -->
+                    <!-- Boutons CTA Magnétiques Hero -->
                     <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base text-white btn-neon">
+                        <a href="#portfolio" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base text-white btn-neon">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M8 5v14l11-7z"/>
                             </svg>
-                            <span>Voir nos créatives</span>
+                            <span data-i18n="heroCtaDemos">Voir nos créatives</span>
                         </a>
-                        <a href="#commander" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base text-white bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 hover:border-emerald-300 backdrop-blur-md shadow-[0_0_24px_rgba(16,185,129,0.2)] transition-all active:scale-95">
+                        <a href="#commander" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base text-white bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 hover:border-emerald-300 backdrop-blur-md shadow-[0_0_26px_rgba(16,185,129,0.24)] transition-all active:scale-95">
                             <svg class="w-5 h-5 text-emerald-400 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.766.461 3.49 1.337 5.012L2 22l5.105-1.339a9.955 9.955 0 004.926 1.298h.004c5.52 0 10.012-4.492 10.012-10.013 0-2.675-1.042-5.19-2.934-7.081A9.946 9.946 0 0012.031 2zm5.825 14.172c-.246.693-1.434 1.326-1.988 1.409-.513.077-1.179.109-1.903-.121-.443-.141-1.01-.329-1.737-.644-3.058-1.322-5.055-4.406-5.208-4.61-.153-.204-1.242-1.653-1.242-3.153s.785-2.238 1.064-2.543c.279-.305.609-.382.812-.382.203 0 .406.002.584.011.187.009.439-.071.686.524.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.203-.153.331-.305.509-.153.178-.321.397-.458.533-.153.152-.312.318-.134.624.178.305.792 1.307 1.701 2.117 1.168 1.042 2.154 1.365 2.459 1.518.305.152.483.127.661-.077.178-.203.762-.891.965-1.196.203-.305.406-.254.686-.152.279.102 1.778.839 2.083.991.305.153.508.229.584.356.077.128.077.739-.169 1.432z"/>
                             </svg>
-                            <span>Commander sur WhatsApp</span>
+                            <span data-i18n="heroCtaWa">Commander sur WhatsApp</span>
                         </a>
+                    </div>
+
+                    <!-- Micro-ligne de réassurance sous les CTA -->
+                    <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-slate-400">
+                        <span class="inline-flex items-center gap-1.5"><span class="text-electric-400">✓</span> <span data-i18n="trust1">Zéro colis à envoyer</span></span>
+                        <span class="inline-flex items-center gap-1.5"><span class="text-gold-400">✓</span> <span data-i18n="trust2">Droits publicitaires 100 % inclus</span></span>
+                        <span class="inline-flex items-center gap-1.5"><span class="text-neon-300">✓</span> <span data-i18n="trust3">Format natif Meta &amp; TikTok</span></span>
                     </div>
                 </div>
 
                 <!-- Bande de 4 statistiques animées au scroll -->
                 <div class="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                    <!-- Stat 1 : +340% -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-6 sm:p-7 text-center">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-electric-400/10 border border-electric-400/30 text-[10px] font-mono font-bold uppercase tracking-wider text-electric-400 mb-3">
+                        <span data-i18n="stat1Tag" class="inline-block px-2.5 py-0.5 rounded-full bg-electric-400/10 border border-electric-400/30 text-[10px] font-mono font-bold uppercase tracking-wider text-electric-400 mb-3">
                             Performance
                         </span>
                         <p class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-electric-300">
                             <span class="stat-counter" data-target="340" data-prefix="+" data-suffix="%">+0%</span>
                         </p>
-                        <p class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
+                        <p data-i18n="stat1Label" class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
                             Taux d'attention / Hook Rate
                         </p>
                     </div>
 
-                    <!-- Stat 2 : 0 € -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-6 sm:p-7 text-center" style="transition-delay: 80ms;">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-400/10 border border-gold-400/35 text-[10px] font-mono font-bold uppercase tracking-wider text-gold-400 mb-3">
+                        <span data-i18n="stat2Tag" class="inline-block px-2.5 py-0.5 rounded-full bg-gold-400/10 border border-gold-400/35 text-[10px] font-mono font-bold uppercase tracking-wider text-gold-400 mb-3">
                             Budget Optimisé
                         </span>
                         <p class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-300">
-                            <span class="stat-counter" data-target="0" data-prefix="" data-suffix=" €">0 €</span>
+                            <span id="stat-zero-cost" class="stat-counter" data-target="0" data-prefix="" data-suffix=" €">0 €</span>
                         </p>
-                        <p class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
+                        <p data-i18n="stat2Label" class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
                             Frais de tournage studio
                         </p>
                     </div>
 
-                    <!-- Stat 3 : 48h -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-6 sm:p-7 text-center" style="transition-delay: 160ms;">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-neon-500/15 border border-neon-400/35 text-[10px] font-mono font-bold uppercase tracking-wider text-neon-300 mb-3">
+                        <span data-i18n="stat3Tag" class="inline-block px-2.5 py-0.5 rounded-full bg-neon-500/15 border border-neon-400/35 text-[10px] font-mono font-bold uppercase tracking-wider text-neon-300 mb-3">
                             Vélocité
                         </span>
                         <p class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-neon-300 to-neon-500">
                             <span class="stat-counter" data-target="48" data-prefix="" data-suffix="h">0h</span>
                         </p>
-                        <p class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
+                        <p data-i18n="stat3Label" class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
                             Livraison rapide
                         </p>
                     </div>
 
-                    <!-- Stat 4 : 100% -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-6 sm:p-7 text-center" style="transition-delay: 240ms;">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-3">
+                        <span data-i18n="stat4Tag" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-3">
                             Sur-Mesure
                         </span>
                         <p class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-electric-400">
                             <span class="stat-counter" data-target="100" data-prefix="" data-suffix="%">0%</span>
                         </p>
-                        <p class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
+                        <p data-i18n="stat4Label" class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300">
                             Sur-mesure par IA
                         </p>
                     </div>
@@ -552,17 +769,17 @@
                     <span class="text-electric-400">META ADS</span><span class="text-gold-400">&bull;</span>
                     <span>TIKTOK ADS</span><span class="text-neon-400">&bull;</span>
                     <span class="text-neon-300">INSTAGRAM REELS</span><span class="text-electric-400">&bull;</span>
-                    <span class="text-gold-400">RENDU CINÉMATOGRAPHIQUE 1080P</span><span class="text-neon-400">&bull;</span>
-                    <span>ZÉRO TOURNAGE STUDIO</span><span class="text-electric-400">&bull;</span>
-                    <span>LIVRAISON 48H</span><span class="text-gold-400">&bull;</span>
+                    <span data-i18n="marquee1" class="text-gold-400">RENDU CINÉMATOGRAPHIQUE 1080P</span><span class="text-neon-400">&bull;</span>
+                    <span data-i18n="marquee2">ZÉRO TOURNAGE STUDIO</span><span class="text-electric-400">&bull;</span>
+                    <span data-i18n="marquee3">LIVRAISON 48H</span><span class="text-gold-400">&bull;</span>
                 </div>
                 <div class="flex items-center gap-10 pr-10">
                     <span class="text-electric-400">META ADS</span><span class="text-gold-400">&bull;</span>
                     <span>TIKTOK ADS</span><span class="text-neon-400">&bull;</span>
                     <span class="text-neon-300">INSTAGRAM REELS</span><span class="text-electric-400">&bull;</span>
-                    <span class="text-gold-400">RENDU CINÉMATOGRAPHIQUE 1080P</span><span class="text-neon-400">&bull;</span>
-                    <span>ZÉRO TOURNAGE STUDIO</span><span class="text-electric-400">&bull;</span>
-                    <span>LIVRAISON 48H</span><span class="text-gold-400">&bull;</span>
+                    <span data-i18n="marquee1" class="text-gold-400">RENDU CINÉMATOGRAPHIQUE 1080P</span><span class="text-neon-400">&bull;</span>
+                    <span data-i18n="marquee2">ZÉRO TOURNAGE STUDIO</span><span class="text-electric-400">&bull;</span>
+                    <span data-i18n="marquee3">LIVRAISON 48H</span><span class="text-gold-400">&bull;</span>
                 </div>
             </div>
         </div>
@@ -576,14 +793,14 @@
         <section id="portfolio" class="py-24 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-electric-400/10 border border-electric-400/30 font-mono text-xs font-bold uppercase tracking-[0.2em] text-electric-400 mb-4">
+                    <span data-i18n="portfolioBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-electric-400/10 border border-electric-400/30 font-mono text-xs font-bold uppercase tracking-[0.2em] text-electric-400 mb-4">
                         Portfolio &bull; Format Vertical 9:16
                     </span>
                     <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight min-h-[1.3em]"
                         aria-label="Nos créatives vidéo IA en action">
-                        <span class="typewriter-target" data-text="Nos créatives vidéo IA en action" data-speed="30"></span>
+                        <span class="decode-target" data-i18n-decode="portfolioTitle" data-text="Nos créatives vidéo IA en action"></span>
                     </h2>
-                    <p class="mt-4 text-slate-300 text-base sm:text-lg reveal-kinetic">
+                    <p data-i18n="portfolioSubtitle" class="mt-4 text-slate-300 text-base sm:text-lg reveal-kinetic">
                         Découvrez nos 3 démonstrations publicitaires produites 100 % par intelligence artificielle : visuels luxe, animations cinématographiques et montage calibré pour la conversion.
                     </p>
                 </div>
@@ -591,25 +808,25 @@
                 <!-- Grille 3 colonnes desktop / 1 colonne mobile -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-9 max-w-6xl mx-auto items-stretch">
 
-                    <!-- =================================================== -->
-                    <!-- VIDÉO 1 : Chronographe Luxe — KRONOS (XwylyBSBrrM)  -->
-                    <!-- =================================================== -->
-                    <article class="reveal-kinetic flex flex-col items-center">
-                        <!-- Maquette Smartphone 9:16 -->
-                        <div class="phone-frame tilt-frame w-full max-w-[325px] rounded-[2.6rem] p-3">
-                            <!-- Encoche décorative -->
-                            <div class="pointer-events-none flex items-center justify-center mb-2.5">
-                                <div class="w-20 h-4 rounded-full bg-black/90 border border-white/10 flex items-center justify-end px-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-electric-400"></span>
-                                </div>
+                    <!-- VIDÉO 1 : Chronographe Luxe — KRONOS (XwylyBSBrrM) -->
+                    <article class="reveal-kinetic group flex flex-col items-center relative">
+                        <!-- Halo ambiant Cyan derrière le téléphone -->
+                        <div class="pointer-events-none absolute -top-6 w-64 h-64 rounded-full bg-electric-400/15 blur-[75px] opacity-60 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                        <div class="phone-frame tilt-frame w-full max-w-[325px] rounded-[2.6rem] p-3 relative z-10">
+                            <div class="pointer-events-none flex items-center justify-between px-3 mb-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-electric-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 rec-dot"></span> REC &bull; AI
+                                </span>
+                                <div class="w-16 h-3.5 rounded-full bg-black/90 border border-white/10"></div>
+                                <span class="text-[10px] font-mono text-slate-400">9:16</span>
                             </div>
 
-                            <!-- Lecteur YouTube 9:16 (anti-Erreur 153) -->
                             <div class="relative z-20 w-full aspect-[9/16] rounded-[1.9rem] overflow-hidden bg-black border border-white/10">
                                 <iframe
                                     class="w-full h-full block"
                                     src="https://www.youtube.com/embed/XwylyBSBrrM?rel=0&modestbranding=1"
-                                    title="DÉMO #1 — Chronographe Luxe — KRONOS"
+                                    title="DEMO #1 — Luxury Chronograph — KRONOS"
                                     frameborder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     referrerpolicy="strict-origin-when-cross-origin"
@@ -617,52 +834,51 @@
                                 </iframe>
                             </div>
 
-                            <!-- Barre d'accueil décorative -->
                             <div class="pointer-events-none flex justify-center mt-2.5">
                                 <div class="w-24 h-1 rounded-full bg-white/20"></div>
                             </div>
                         </div>
 
-                        <!-- Infos Vidéo 1 -->
                         <div class="mt-6 w-full max-w-[325px] flex-1 flex flex-col justify-between text-center glass-card rounded-2xl p-5">
                             <div>
-                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-electric-400/15 text-electric-400 border border-electric-400/35 mb-3">
+                                <span data-i18n="demo1Badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-electric-400/15 text-electric-400 border border-electric-400/35 mb-3">
                                     DÉMO #1 &bull; 25 SEC &bull; HORLOGERIE
                                 </span>
-                                <h3 class="font-display font-bold text-xl text-white">
+                                <h3 data-i18n="demo1Title" class="font-display font-bold text-xl text-white">
                                     Chronographe Luxe — KRONOS
                                 </h3>
-                                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                                <p data-i18n="demo1Desc" class="mt-2 text-sm text-slate-300 leading-relaxed">
                                     Éclaboussure d'eau au ralenti, zoom macro sur le cadran en acier brossé, reflets bleu électrique et packshot héroïque.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t border-white/10">
                                 <a href="https://youtube.com/shorts/XwylyBSBrrM" target="_blank" rel="noopener noreferrer"
                                    class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-electric-400 hover:text-gold-400 transition-colors">
-                                    <span>Voir sur YouTube ↗</span>
+                                    <span data-i18n="watchYt">Voir sur YouTube ↗</span>
                                 </a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- =================================================== -->
                     <!-- VIDÉO 2 : Sérum Visage Vitamine C — AURA C (fEDK0CTtIt8) -->
-                    <!-- =================================================== -->
-                    <article class="reveal-kinetic flex flex-col items-center" style="transition-delay: 110ms;">
-                        <!-- Maquette Smartphone 9:16 -->
-                        <div class="phone-frame tilt-frame w-full max-w-[325px] rounded-[2.6rem] p-3">
-                            <div class="pointer-events-none flex items-center justify-center mb-2.5">
-                                <div class="w-20 h-4 rounded-full bg-black/90 border border-white/10 flex items-center justify-end px-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-                                </div>
+                    <article class="reveal-kinetic group flex flex-col items-center relative" style="transition-delay: 110ms;">
+                        <!-- Halo ambiant Or derrière le téléphone -->
+                        <div class="pointer-events-none absolute -top-6 w-64 h-64 rounded-full bg-gold-400/15 blur-[75px] opacity-60 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                        <div class="phone-frame tilt-frame w-full max-w-[325px] rounded-[2.6rem] p-3 relative z-10">
+                            <div class="pointer-events-none flex items-center justify-between px-3 mb-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-gold-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 rec-dot"></span> REC &bull; AI
+                                </span>
+                                <div class="w-16 h-3.5 rounded-full bg-black/90 border border-white/10"></div>
+                                <span class="text-[10px] font-mono text-slate-400">9:16</span>
                             </div>
 
-                            <!-- Lecteur YouTube 9:16 (anti-Erreur 153) -->
                             <div class="relative z-20 w-full aspect-[9/16] rounded-[1.9rem] overflow-hidden bg-black border border-white/10">
                                 <iframe
                                     class="w-full h-full block"
                                     src="https://www.youtube.com/embed/fEDK0CTtIt8?rel=0&modestbranding=1"
-                                    title="DÉMO #2 — Sérum Visage Vitamine C — AURA C"
+                                    title="DEMO #2 — Vitamin C Face Serum — AURA C"
                                     frameborder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     referrerpolicy="strict-origin-when-cross-origin"
@@ -675,46 +891,46 @@
                             </div>
                         </div>
 
-                        <!-- Infos Vidéo 2 -->
                         <div class="mt-6 w-full max-w-[325px] flex-1 flex flex-col justify-between text-center glass-card rounded-2xl p-5">
                             <div>
-                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gold-400/15 text-gold-400 border border-gold-400/35 mb-3">
+                                <span data-i18n="demo2Badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gold-400/15 text-gold-400 border border-gold-400/35 mb-3">
                                     DÉMO #2 &bull; 20 SEC &bull; COSMÉTIQUE
                                 </span>
-                                <h3 class="font-display font-bold text-xl text-white">
+                                <h3 data-i18n="demo2Title" class="font-display font-bold text-xl text-white">
                                     Sérum Visage Vitamine C — AURA C
                                 </h3>
-                                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                                <p data-i18n="demo2Desc" class="mt-2 text-sm text-slate-300 leading-relaxed">
                                     Hook visuel goutte dorée en macro, révélation produit sur pierre naturelle, éclat immédiat sur la peau et packshot lumineux.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t border-white/10">
                                 <a href="https://youtube.com/shorts/fEDK0CTtIt8" target="_blank" rel="noopener noreferrer"
                                    class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-electric-400 hover:text-gold-400 transition-colors">
-                                    <span>Voir sur YouTube ↗</span>
+                                    <span data-i18n="watchYt">Voir sur YouTube ↗</span>
                                 </a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- =================================================== -->
                     <!-- VIDÉO 3 : Parfum d'Exception — NOCTURNE (XmMjkZaUfYc) -->
-                    <!-- =================================================== -->
-                    <article class="reveal-kinetic flex flex-col items-center" style="transition-delay: 220ms;">
-                        <!-- Maquette Smartphone 9:16 -->
-                        <div class="phone-frame tilt-frame w-full max-w-[325px] rounded-[2.6rem] p-3">
-                            <div class="pointer-events-none flex items-center justify-center mb-2.5">
-                                <div class="w-20 h-4 rounded-full bg-black/90 border border-white/10 flex items-center justify-end px-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-neon-400"></span>
-                                </div>
+                    <article class="reveal-kinetic group flex flex-col items-center relative" style="transition-delay: 220ms;">
+                        <!-- Halo ambiant Violet derrière le téléphone -->
+                        <div class="pointer-events-none absolute -top-6 w-64 h-64 rounded-full bg-neon-500/20 blur-[75px] opacity-60 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                        <div class="phone-frame tilt-frame w-full max-w-[325px] rounded-[2.6rem] p-3 relative z-10">
+                            <div class="pointer-events-none flex items-center justify-between px-3 mb-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-neon-300">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 rec-dot"></span> REC &bull; AI
+                                </span>
+                                <div class="w-16 h-3.5 rounded-full bg-black/90 border border-white/10"></div>
+                                <span class="text-[10px] font-mono text-slate-400">9:16</span>
                             </div>
 
-                            <!-- Lecteur YouTube 9:16 (anti-Erreur 153) -->
                             <div class="relative z-20 w-full aspect-[9/16] rounded-[1.9rem] overflow-hidden bg-black border border-white/10">
                                 <iframe
                                     class="w-full h-full block"
                                     src="https://www.youtube.com/embed/XmMjkZaUfYc?rel=0&modestbranding=1"
-                                    title="DÉMO #3 — Parfum d'Exception — NOCTURNE"
+                                    title="DEMO #3 — Luxury Fragrance — NOCTURNE"
                                     frameborder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     referrerpolicy="strict-origin-when-cross-origin"
@@ -727,23 +943,22 @@
                             </div>
                         </div>
 
-                        <!-- Infos Vidéo 3 -->
                         <div class="mt-6 w-full max-w-[325px] flex-1 flex flex-col justify-between text-center glass-card rounded-2xl p-5">
                             <div>
-                                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-neon-500/20 text-neon-300 border border-neon-400/40 mb-3">
+                                <span data-i18n="demo3Badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-neon-500/20 text-neon-300 border border-neon-400/40 mb-3">
                                     DÉMO #3 &bull; 30 SEC &bull; PARFUMERIE
                                 </span>
-                                <h3 class="font-display font-bold text-xl text-white">
+                                <h3 data-i18n="demo3Title" class="font-display font-bold text-xl text-white">
                                     Parfum d'Exception — NOCTURNE
                                 </h3>
-                                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                                <p data-i18n="demo3Desc" class="mt-2 text-sm text-slate-300 leading-relaxed">
                                     Nuage de brume scintillante, flacon verre fumé sur obsidienne, notes rares (oud, ambre, vanille) et sillage magnétique.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t border-white/10">
                                 <a href="https://youtube.com/shorts/XmMjkZaUfYc" target="_blank" rel="noopener noreferrer"
                                    class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-electric-400 hover:text-gold-400 transition-colors">
-                                    <span>Voir sur YouTube ↗</span>
+                                    <span data-i18n="watchYt">Voir sur YouTube ↗</span>
                                 </a>
                             </div>
                         </div>
@@ -754,87 +969,177 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- 4. SECTION MÉTHODE EN 3 ÉTAPES CLAIRES                    -->
+        <!-- 3B. COMPARATIF VISUEL : TOURNAGE CLASSIQUE VS CRÉATIVE AD -->
+        <!-- ========================================================= -->
+        <section id="comparatif" class="py-20 relative">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span data-i18n="compBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/10 border border-gold-400/35 font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-4">
+                        Pourquoi les marques basculent
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight min-h-[1.3em]"
+                        aria-label="Tournage Classique vs. CRÉATIVE AD">
+                        <span class="decode-target" data-i18n-decode="compTitle" data-text="Tournage Classique vs. CRÉATIVE AD"></span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                    <!-- Colonne Classique -->
+                    <div class="reveal-kinetic glass-card rounded-3xl p-7 sm:p-8 border-white/10 opacity-90">
+                        <div class="flex items-center justify-between mb-6">
+                            <span data-i18n="compOldTitle" class="font-display font-bold text-xl text-slate-300">Tournage Studio Classique</span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase bg-red-500/15 text-red-300 border border-red-400/30">Lent &amp; Coûteux</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5">
+                                    <span data-i18n="compSpeed">Délai de production</span>
+                                    <span data-i18n="compOldSpeed" class="text-red-300">3 à 5 semaines</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden">
+                                    <div class="compare-bar-fill h-full rounded-full bg-slate-600" data-width="28%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5">
+                                    <span data-i18n="compCost">Coût plateau / équipe / envoi</span>
+                                    <span data-i18n="compOldCost" class="text-red-300">5 000 € – 15 000 €</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden">
+                                    <div class="compare-bar-fill h-full rounded-full bg-red-500/60" data-width="92%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5">
+                                    <span data-i18n="compTests">Variations de hooks testables</span>
+                                    <span data-i18n="compOldTests" class="text-slate-300">1 à 2 angles max</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden">
+                                    <div class="compare-bar-fill h-full rounded-full bg-slate-600" data-width="25%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne CRÉATIVE AD -->
+                    <div class="reveal-kinetic neon-animated-border rounded-3xl p-7 sm:p-8 shadow-neon-cyan" style="transition-delay: 120ms;">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-display font-bold text-xl text-white">CRÉATIVE <span class="text-electric-400">AD</span></span>
+                            <span data-i18n="compNewTag" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-electric-400/15 text-electric-400 border border-electric-400/40">Agilité IA 48h</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-slate-200 mb-1.5">
+                                    <span data-i18n="compSpeed">Délai de production</span>
+                                    <span data-i18n="compNewSpeed" class="text-electric-400 font-bold">48 à 72 heures</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="compare-bar-fill h-full rounded-full bg-gradient-to-r from-electric-400 to-neon-400 shadow-neon-cyan" data-width="96%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-slate-200 mb-1.5">
+                                    <span data-i18n="compCost">Coût plateau / équipe / envoi</span>
+                                    <span data-i18n="compNewCost" class="text-gold-400 font-bold">0 € (100 % à distance)</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="compare-bar-fill h-full rounded-full bg-gradient-to-r from-gold-400 to-emerald-400 shadow-neon-gold" data-width="10%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-slate-200 mb-1.5">
+                                    <span data-i18n="compTests">Variations de hooks testables</span>
+                                    <span data-i18n="compNewTests" class="text-emerald-400 font-bold">5+ angles &amp; décors illimités</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="compare-bar-fill h-full rounded-full bg-gradient-to-r from-emerald-400 via-electric-400 to-neon-400" data-width="98%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. SECTION MÉTHODE EN 3 ÉTAPES + FAISCEAU D'ÉNERGIE       -->
         <!-- ========================================================= -->
         <section id="methode" class="py-24 relative bg-midnight-900/50 border-y border-white/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neon-500/20 border border-neon-400/35 font-mono text-xs font-bold uppercase tracking-[0.2em] text-neon-300 mb-4">
+                    <span data-i18n="methodBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neon-500/20 border border-neon-400/35 font-mono text-xs font-bold uppercase tracking-[0.2em] text-neon-300 mb-4">
                         Méthode Express
                     </span>
                     <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight min-h-[1.3em]"
                         aria-label="De votre fiche produit à vos pubs gagnantes">
-                        <span class="typewriter-target" data-text="De votre fiche produit à vos pubs gagnantes" data-speed="30"></span>
+                        <span class="decode-target" data-i18n-decode="methodTitle" data-text="De votre fiche produit à vos pubs gagnantes"></span>
                     </h2>
-                    <p class="mt-4 text-slate-300 text-base sm:text-lg reveal-kinetic">
+                    <p data-i18n="methodSubtitle" class="mt-4 text-slate-300 text-base sm:text-lg reveal-kinetic">
                         Un processus simple en 3 étapes, zéro logistique d'expédition et des créatives prêtes à tourner rapidement.
                     </p>
                 </div>
 
                 <!-- 3 Cartes Étapes -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-                    <!-- Ligne de connexion néon sur Desktop -->
-                    <div class="hidden md:block pointer-events-none absolute top-16 left-[17%] right-[17%] h-[2px] bg-gradient-to-r from-electric-400/50 via-neon-400/80 to-gold-400/60"></div>
+                    <!-- Faisceau lumineux animé sur Desktop -->
+                    <div class="hidden md:block pointer-events-none absolute top-16 left-[17%] right-[17%] h-[3px] rounded-full bg-white/10 energy-beam"></div>
 
-                    <!-- Étape 1 -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-6">
                                 <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-electric-400 to-electric-500 text-midnight-950 font-display font-bold text-xl shadow-neon-cyan">
                                     01
                                 </div>
-                                <span class="text-xs font-mono font-bold text-electric-400 uppercase tracking-widest">Brief Direct</span>
+                                <span data-i18n="step1Tag" class="text-xs font-mono font-bold text-electric-400 uppercase tracking-widest">Brief Direct</span>
                             </div>
-                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                            <h3 data-i18n="step1Title" class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
                                 Partagez votre produit
                             </h3>
-                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <p data-i18n="step1Desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
                                 Envoyez simplement le lien de votre boutique et quelques photos de votre produit via WhatsApp. Pas besoin d'envoyer de colis physique.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-slate-400">
+                        <div data-i18n="step1Foot" class="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-slate-400">
                             ⚡ Mise en route immédiate sur WhatsApp
                         </div>
                     </div>
 
-                    <!-- Étape 2 -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between" style="transition-delay: 110ms;">
                         <div>
                             <div class="flex items-center justify-between mb-6">
                                 <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-500 to-neon-400 text-white font-display font-bold text-xl shadow-neon-violet">
                                     02
                                 </div>
-                                <span class="text-xs font-mono font-bold text-neon-300 uppercase tracking-widest">Studio IA</span>
+                                <span data-i18n="step2Tag" class="text-xs font-mono font-bold text-neon-300 uppercase tracking-widest">Studio IA</span>
                             </div>
-                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                            <h3 data-i18n="step2Title" class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
                                 Production IA cinématographique en 48h
                             </h3>
-                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <p data-i18n="step2Desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
                                 Nous écrivons des hooks percutants, générons vos décors de luxe, animons chaque plan en 1080p et finalisons le montage avec sound design.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-slate-400">
+                        <div data-i18n="step2Foot" class="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-slate-400">
                             🎬 Qualité studio livrée sous 48 heures
                         </div>
                     </div>
 
-                    <!-- Étape 3 -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between" style="transition-delay: 220ms;">
                         <div>
                             <div class="flex items-center justify-between mb-6">
                                 <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-500 text-midnight-950 font-display font-bold text-xl shadow-neon-gold">
                                     03
                                 </div>
-                                <span class="text-xs font-mono font-bold text-gold-400 uppercase tracking-widest">Conversion</span>
+                                <span data-i18n="step3Tag" class="text-xs font-mono font-bold text-gold-400 uppercase tracking-widest">Conversion</span>
                             </div>
-                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                            <h3 data-i18n="step3Title" class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
                                 Lancez vos pubs Meta / TikTok et convertissez
                             </h3>
-                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <p data-i18n="step3Desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
                                 Recevez vos vidéos 9:16 prêtes à diffuser sur Facebook Ads, Instagram Reels et TikTok Ads pour capter l'attention et booster vos ventes.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-slate-400">
+                        <div data-i18n="step3Foot" class="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-slate-400">
                             🚀 Prêt à scaler vos campagnes e-commerce
                         </div>
                     </div>
@@ -843,19 +1148,19 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- 5. SECTION OFFRES (TOUTES "SUR DEVIS", ZÉRO PRIX CHIFFRÉ) -->
+        <!-- 5. SECTION OFFRES (SUR DEVIS / CUSTOM QUOTE)              -->
         <!-- ========================================================= -->
         <section id="offres" class="py-24 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/10 border border-gold-400/35 font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-4">
+                    <span data-i18n="offersBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/10 border border-gold-400/35 font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-4">
                         Formules Sur Mesure
                     </span>
                     <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight min-h-[1.3em]"
                         aria-label="Choisissez votre formule créative">
-                        <span class="typewriter-target" data-text="Choisissez votre formule créative" data-speed="30"></span>
+                        <span class="decode-target" data-i18n-decode="offersTitle" data-text="Choisissez votre formule créative"></span>
                     </h2>
-                    <p class="mt-4 text-slate-300 text-base sm:text-lg reveal-kinetic">
+                    <p data-i18n-html="offersSubtitle" class="mt-4 text-slate-300 text-base sm:text-lg reveal-kinetic">
                         Chaque marque a ses propres objectifs. Sélectionnez la formule adaptée et obtenez votre <strong class="text-white">devis personnalisé</strong> en quelques minutes sur WhatsApp.
                     </p>
                 </div>
@@ -863,159 +1168,156 @@
                 <!-- 3 Cartes Offres -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
 
-                    <!-- Offre 1 : Vidéo Test Découverte -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-6">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-electric-400/15 text-electric-300 border border-electric-400/30">
+                                <span data-i18n="offer1Tag" class="px-3 py-1 rounded-full text-xs font-semibold bg-electric-400/15 text-electric-300 border border-electric-400/30">
                                     Démarrage Rapide
                                 </span>
-                                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
+                                <span data-i18n="customQuoteBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
                                     Sur devis
                                 </span>
                             </div>
 
-                            <h3 class="font-display font-bold text-2xl text-white">
+                            <h3 data-i18n="offer1Title" class="font-display font-bold text-2xl text-white">
                                 Vidéo Test Découverte
                             </h3>
-                            <p class="mt-2 font-mono text-sm font-bold text-electric-400 uppercase tracking-wider">
+                            <p data-i18n="customPricingLabel" class="mt-2 font-mono text-sm font-bold text-electric-400 uppercase tracking-wider">
                                 Tarif sur devis
                             </p>
-                            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                            <p data-i18n="offer1Desc" class="mt-3 text-sm text-slate-300 leading-relaxed">
                                 Idéal pour tester la puissance des publicités vidéo IA sur votre produit phare sans engagement.
                             </p>
 
                             <ul class="mt-7 space-y-3.5 text-sm text-slate-200">
                                 <li class="flex items-start gap-3">
                                     <span class="text-electric-400 font-bold">✓</span>
-                                    <span><strong>1 publicité vidéo IA</strong> (20 à 30 secondes)</span>
+                                    <span data-i18n-html="offer1F1"><strong>1 publicité vidéo IA</strong> (20 à 30 secondes)</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-electric-400 font-bold">✓</span>
-                                    <span>Format vertical <strong>9:16 Full HD 1080p</strong></span>
+                                    <span data-i18n-html="offer1F2">Format vertical <strong>9:16 Full HD 1080p</strong></span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-electric-400 font-bold">✓</span>
-                                    <span>Script d'accroche, transitions pro &amp; sound design</span>
+                                    <span data-i18n="offer1F3">Script d'accroche, transitions pro &amp; sound design</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-electric-400 font-bold">✓</span>
-                                    <span><strong>Livraison express en 48h</strong></span>
+                                    <span data-i18n-html="offer1F4"><strong>Livraison express en 48h</strong></span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="mt-9">
-                            <button type="button" onclick="selectOfferAndScroll('Vidéo Test Découverte')"
+                            <button type="button" onclick="selectOfferAndScroll('test')" data-i18n="offerCta"
                                     class="w-full py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-electric-400/65 transition-all active:scale-95">
                                 Commander
                             </button>
                         </div>
                     </div>
 
-                    <!-- Offre 2 (Populaire / Mise en avant) : Pack Croissance E-commerce -->
+                    <!-- Offre 2 Populaire -->
                     <div class="reveal-kinetic neon-animated-border tilt-card rounded-3xl p-8 flex flex-col justify-between shadow-neon-violet lg:-translate-y-3" style="transition-delay: 110ms;">
-                        <!-- Badge Populaire -->
-                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-400 via-amber-300 to-gold-400 text-midnight-950 text-[11px] font-mono font-extrabold uppercase tracking-widest shadow-neon-gold whitespace-nowrap">
+                        <div data-i18n="popularBadge" class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-400 via-amber-300 to-gold-400 text-midnight-950 text-[11px] font-mono font-extrabold uppercase tracking-widest shadow-neon-gold whitespace-nowrap">
                             ★ Populaire &bull; Recommandé
                         </div>
 
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-6 mt-2">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-neon-500/25 text-neon-300 border border-neon-400/40">
+                                <span data-i18n="offer2Tag" class="px-3 py-1 rounded-full text-xs font-semibold bg-neon-500/25 text-neon-300 border border-neon-400/40">
                                     Scaling &amp; A/B Testing
                                 </span>
-                                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-gold-400/15 text-gold-400 border border-gold-400/40">
+                                <span data-i18n="customQuoteBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-gold-400/15 text-gold-400 border border-gold-400/40">
                                     Sur devis
                                 </span>
                             </div>
 
-                            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            <h3 data-i18n="offer2Title" class="font-display font-bold text-2xl sm:text-3xl text-white">
                                 Pack Croissance E-commerce
                             </h3>
-                            <p class="mt-2 font-mono text-sm font-bold text-gold-400 uppercase tracking-wider">
+                            <p data-i18n="customPricingLabel" class="mt-2 font-mono text-sm font-bold text-gold-400 uppercase tracking-wider">
                                 Tarif sur devis
                             </p>
-                            <p class="mt-3 text-sm text-slate-200 leading-relaxed">
+                            <p data-i18n="offer2Desc" class="mt-3 text-sm text-slate-200 leading-relaxed">
                                 Le format le plus rentable pour tester plusieurs angles marketing et scaler vos campagnes Meta &amp; TikTok Ads.
                             </p>
 
                             <ul class="mt-7 space-y-3.5 text-sm text-slate-100">
                                 <li class="flex items-start gap-3">
                                     <span class="text-gold-400 font-bold">✓</span>
-                                    <span><strong>5 déclinaisons vidéo IA</strong> haute conversion</span>
+                                    <span data-i18n-html="offer2F1"><strong>5 déclinaisons vidéo IA</strong> haute conversion</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-gold-400 font-bold">✓</span>
-                                    <span><strong>Hooks variés</strong> pour tester ce qui génère le meilleur ROAS</span>
+                                    <span data-i18n-html="offer2F2"><strong>Hooks variés</strong> pour tester ce qui génère le meilleur ROAS</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-gold-400 font-bold">✓</span>
-                                    <span>Optimisé <strong>9:16 1080p</strong> pour Meta Ads, Reels &amp; TikTok</span>
+                                    <span data-i18n-html="offer2F3">Optimisé <strong>9:16 1080p</strong> pour Meta Ads, Reels &amp; TikTok</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-gold-400 font-bold">✓</span>
-                                    <span>Sound design cinématographique &amp; textes dynamiques</span>
+                                    <span data-i18n="offer2F4">Sound design cinématographique &amp; textes dynamiques</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-gold-400 font-bold">✓</span>
-                                    <span>Production prioritaire &amp; suivi direct WhatsApp</span>
+                                    <span data-i18n="offer2F5">Production prioritaire &amp; suivi direct WhatsApp</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="mt-9">
-                            <button type="button" onclick="selectOfferAndScroll('Pack Croissance E-commerce', 'Pack de 5 vidéos')"
-                                    class="w-full py-4 px-6 rounded-2xl font-bold text-base text-white btn-neon">
+                            <button type="button" onclick="selectOfferAndScroll('growth', 'pack5')" data-i18n="offerCta"
+                                    class="magnetic-btn w-full py-4 px-6 rounded-2xl font-bold text-base text-white btn-neon">
                                 Commander
                             </button>
                         </div>
                     </div>
 
-                    <!-- Offre 3 : Partenariat Mensuel Agence -->
                     <div class="reveal-kinetic glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between" style="transition-delay: 220ms;">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-6">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-neon-500/20 text-neon-300 border border-neon-400/35">
+                                <span data-i18n="offer3Tag" class="px-3 py-1 rounded-full text-xs font-semibold bg-neon-500/20 text-neon-300 border border-neon-400/35">
                                     Flux Continu
                                 </span>
-                                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
+                                <span data-i18n="customQuoteBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
                                     Sur devis
                                 </span>
                             </div>
 
-                            <h3 class="font-display font-bold text-2xl text-white">
+                            <h3 data-i18n="offer3Title" class="font-display font-bold text-2xl text-white">
                                 Partenariat Mensuel Agence
                             </h3>
-                            <p class="mt-2 font-mono text-sm font-bold text-neon-300 uppercase tracking-wider">
+                            <p data-i18n="customPricingLabel" class="mt-2 font-mono text-sm font-bold text-neon-300 uppercase tracking-wider">
                                 Tarif sur devis
                             </p>
-                            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                            <p data-i18n="offer3Desc" class="mt-3 text-sm text-slate-300 leading-relaxed">
                                 Alimentez vos comptes publicitaires chaque mois avec un flux constant de nouvelles créatives IA gagnantes.
                             </p>
 
                             <ul class="mt-7 space-y-3.5 text-sm text-slate-200">
                                 <li class="flex items-start gap-3">
                                     <span class="text-neon-400 font-bold">✓</span>
-                                    <span><strong>Flux continu</strong> de nouvelles créatives IA chaque mois</span>
+                                    <span data-i18n-html="offer3F1"><strong>Flux continu</strong> de nouvelles créatives IA chaque mois</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-neon-400 font-bold">✓</span>
-                                    <span>Renouvellement permanent contre la <strong>fatigue publicitaire</strong></span>
+                                    <span data-i18n-html="offer3F2">Renouvellement permanent contre la <strong>fatigue publicitaire</strong></span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-neon-400 font-bold">✓</span>
-                                    <span>Déclinaisons sur plusieurs produits de votre catalogue</span>
+                                    <span data-i18n="offer3F3">Déclinaisons sur plusieurs produits de votre catalogue</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span class="text-neon-400 font-bold">✓</span>
-                                    <span>Accompagnement dédié &amp; livraison prioritaire</span>
+                                    <span data-i18n="offer3F4">Accompagnement dédié &amp; livraison prioritaire</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="mt-9">
-                            <button type="button" onclick="selectOfferAndScroll('Partenariat Mensuel Agence')"
+                            <button type="button" onclick="selectOfferAndScroll('retainer')" data-i18n="offerCta"
                                     class="w-full py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-neon-400/65 transition-all active:scale-95">
                                 Commander
                             </button>
@@ -1027,30 +1329,88 @@
         </section>
 
         <!-- ========================================================= -->
+        <!-- 5B. FAQ EXPRESS (LEVER LES 3 OBJECTIONS AVANT COMMANDE)   -->
+        <!-- ========================================================= -->
+        <section class="py-16 relative">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span data-i18n="faqBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-electric-400/10 border border-electric-400/30 font-mono text-xs font-bold uppercase tracking-[0.2em] text-electric-400 mb-3">
+                        Questions Fréquentes
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+                        <span class="decode-target" data-i18n-decode="faqTitle" data-text="Tout ce que vous devez savoir"></span>
+                    </h2>
+                </div>
+
+                <div class="space-y-3.5 reveal-kinetic">
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left">
+                            <span data-i18n="faq1Q" class="font-display font-bold text-base sm:text-lg text-white">Dois-je vous envoyer mon produit physique par colis ?</span>
+                            <span class="faq-icon text-2xl font-light text-slate-400 transition-transform duration-300 shrink-0">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="overflow-hidden">
+                                <p data-i18n="faq1A" class="px-5 pb-5 text-sm text-slate-300 leading-relaxed">
+                                    Non, jamais. De simples photos propres de votre produit (ou le lien de votre boutique Shopify/WooCommerce) nous suffisent pour recréer votre produit avec fidélité dans des décors cinématographiques sur-mesure.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left">
+                            <span data-i18n="faq2Q" class="font-display font-bold text-base sm:text-lg text-white">Quel est le délai exact de livraison et comment se passe le paiement ?</span>
+                            <span class="faq-icon text-2xl font-light text-slate-400 transition-transform duration-300 shrink-0">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="overflow-hidden">
+                                <p data-i18n="faq2A" class="px-5 pb-5 text-sm text-slate-300 leading-relaxed">
+                                    Votre première créative est livrée en 48 à 72 heures ouvrées après validation du brief. Le règlement s'effectue en deux temps : 50 % d'acompte au démarrage sur facture, et 50 % uniquement à la validation finale.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left">
+                            <span data-i18n="faq3Q" class="font-display font-bold text-base sm:text-lg text-white">Avons-nous tous les droits pour diffuser en publicité payante ?</span>
+                            <span class="faq-icon text-2xl font-light text-slate-400 transition-transform duration-300 shrink-0">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="overflow-hidden">
+                                <p data-i18n="faq3A" class="px-5 pb-5 text-sm text-slate-300 leading-relaxed">
+                                    Oui, à 100 %. Dès le solde réglé, vous détenez l'intégralité des droits commerciaux et publicitaires pour diffuser vos vidéos sans limite sur Meta Ads, TikTok Ads, Instagram Reels, YouTube Shorts et votre site.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
         <!-- 6. FORMULAIRE DE COMMANDE CONNECTÉ À WHATSAPP (237689851408) -->
         <!-- ========================================================= -->
         <section id="commander" class="py-24 relative">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-kinetic neon-animated-border rounded-[2.2rem] p-6 sm:p-10 lg:p-12 shadow-glass-deep relative overflow-hidden">
-                    <!-- Halos décoratifs internes -->
                     <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 bg-neon-500/20 rounded-full blur-3xl"></div>
                     <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 bg-electric-400/15 rounded-full blur-3xl"></div>
 
                     <div class="relative z-10">
                         <div class="text-center mb-10">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 mb-4">
+                            <span data-i18n="formBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 mb-4">
                                 Commande Directe WhatsApp
                             </span>
                             <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight min-h-[1.3em]"
                                 aria-label="Lancez votre publicité vidéo IA">
-                                <span class="typewriter-target" data-text="Lancez votre publicité vidéo IA" data-speed="30"></span>
+                                <span class="decode-target" data-i18n-decode="formTitle" data-text="Lancez votre publicité vidéo IA"></span>
                             </h2>
-                            <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                            <p data-i18n="formSubtitle" class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
                                 Remplissez ce brief en 30 secondes : votre message est préparé automatiquement et envoyé sur notre WhatsApp pour recevoir votre devis rapide.
                             </p>
                         </div>
 
-                        <!-- Boîte d'erreur inline (zéro alert()) -->
                         <div id="form-error" class="hidden mb-6 p-4 rounded-2xl bg-red-500/15 border border-red-400/40 text-red-200 text-sm flex items-center gap-3">
                             <svg class="w-5 h-5 shrink-0 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -1059,45 +1419,43 @@
                         </div>
 
                         <form id="whatsapp-order-form" class="space-y-6" novalidate>
-                            <!-- Ligne 1 : Nom / Prénom + Nom de la marque -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label for="client-name" class="block text-sm font-medium text-slate-200 mb-2">
-                                        Nom / Prénom <span class="text-gold-400">*</span>
+                                        <span data-i18n="labelName">Nom / Prénom</span> <span class="text-gold-400">*</span>
                                     </label>
-                                    <input type="text" id="client-name" required placeholder="Ex : Lucas Martin"
+                                    <input type="text" id="client-name" required data-i18n-placeholder="phName" placeholder="Ex : Lucas Martin"
                                            class="w-full px-4 py-3.5 rounded-xl bg-midnight-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-electric-400 focus:ring-2 focus:ring-electric-400/25 transition-all">
                                 </div>
 
                                 <div>
                                     <label for="brand-name" class="block text-sm font-medium text-slate-200 mb-2">
-                                        Nom de la marque <span class="text-gold-400">*</span>
+                                        <span data-i18n="labelBrand">Nom de la marque</span> <span class="text-gold-400">*</span>
                                     </label>
-                                    <input type="text" id="brand-name" required placeholder="Ex : Maison Aura"
+                                    <input type="text" id="brand-name" required data-i18n-placeholder="phBrand" placeholder="Ex : Maison Aura"
                                            class="w-full px-4 py-3.5 rounded-xl bg-midnight-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-electric-400 focus:ring-2 focus:ring-electric-400/25 transition-all">
                                 </div>
                             </div>
 
-                            <!-- Ligne 2 : Lien du site ou boutique + Offre souhaitée -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
-                                    <label for="shop-link" class="block text-sm font-medium text-slate-200 mb-2">
+                                    <label for="shop-link" data-i18n="labelShop" class="block text-sm font-medium text-slate-200 mb-2">
                                         Lien du site ou boutique
                                     </label>
-                                    <input type="text" id="shop-link" placeholder="Ex : https://ma-boutique.com"
+                                    <input type="text" id="shop-link" data-i18n-placeholder="phShop" placeholder="Ex : https://ma-boutique.com"
                                            class="w-full px-4 py-3.5 rounded-xl bg-midnight-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-electric-400 focus:ring-2 focus:ring-electric-400/25 transition-all">
                                 </div>
 
                                 <div>
-                                    <label for="offer-select" class="block text-sm font-medium text-slate-200 mb-2">
+                                    <label for="offer-select" data-i18n="labelOffer" class="block text-sm font-medium text-slate-200 mb-2">
                                         Offre souhaitée
                                     </label>
                                     <div class="relative">
                                         <select id="offer-select"
                                                 class="w-full appearance-none px-4 py-3.5 pr-10 rounded-xl bg-midnight-950/95 border border-white/15 text-white focus:outline-none focus:border-neon-400 focus:ring-2 focus:ring-neon-400/25 transition-all cursor-pointer">
-                                            <option value="Vidéo Test Découverte">Vidéo Test Découverte (Sur devis)</option>
-                                            <option value="Pack Croissance E-commerce" selected>Pack Croissance E-commerce (Sur devis)</option>
-                                            <option value="Partenariat Mensuel Agence">Partenariat Mensuel Agence (Sur devis)</option>
+                                            <option value="test" data-i18n="optTest">Vidéo Test Découverte (Sur devis)</option>
+                                            <option value="growth" data-i18n="optGrowth" selected>Pack Croissance E-commerce (Sur devis)</option>
+                                            <option value="retainer" data-i18n="optRetainer">Partenariat Mensuel Agence (Sur devis)</option>
                                         </select>
                                         <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -1106,69 +1464,66 @@
                                 </div>
                             </div>
 
-                            <!-- Ligne 3 : Durée souhaitée (4 choix stylisés) -->
                             <div>
-                                <span class="block text-sm font-medium text-slate-200 mb-2.5">
+                                <span data-i18n="labelDuration" class="block text-sm font-medium text-slate-200 mb-2.5">
                                     Durée souhaitée
                                 </span>
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                     <label class="duration-radio cursor-pointer">
-                                        <input type="radio" name="duration" value="20 sec" class="sr-only">
+                                        <input type="radio" name="duration" value="20s" class="sr-only">
                                         <span class="flex flex-col items-center justify-center py-3.5 px-2 rounded-xl bg-midnight-950/85 border border-white/15 text-slate-300 hover:border-electric-400/45 transition-all text-center">
                                             <strong class="font-display text-base">20 sec</strong>
-                                            <small class="text-[11px] opacity-80 mt-0.5">Format court</small>
+                                            <small data-i18n="dur1Sub" class="text-[11px] opacity-80 mt-0.5">Format court</small>
                                         </span>
                                     </label>
                                     <label class="duration-radio cursor-pointer">
-                                        <input type="radio" name="duration" value="25 sec" class="sr-only">
+                                        <input type="radio" name="duration" value="25s" class="sr-only">
                                         <span class="flex flex-col items-center justify-center py-3.5 px-2 rounded-xl bg-midnight-950/85 border border-white/15 text-slate-300 hover:border-electric-400/45 transition-all text-center">
                                             <strong class="font-display text-base">25 sec</strong>
-                                            <small class="text-[11px] opacity-80 mt-0.5">Standard Ads</small>
+                                            <small data-i18n="dur2Sub" class="text-[11px] opacity-80 mt-0.5">Standard Ads</small>
                                         </span>
                                     </label>
                                     <label class="duration-radio cursor-pointer">
-                                        <input type="radio" name="duration" value="30 sec" class="sr-only">
+                                        <input type="radio" name="duration" value="30s" class="sr-only">
                                         <span class="flex flex-col items-center justify-center py-3.5 px-2 rounded-xl bg-midnight-950/85 border border-white/15 text-slate-300 hover:border-electric-400/45 transition-all text-center">
                                             <strong class="font-display text-base">30 sec</strong>
-                                            <small class="text-[11px] opacity-80 mt-0.5">Storytelling</small>
+                                            <small data-i18n="dur3Sub" class="text-[11px] opacity-80 mt-0.5">Storytelling</small>
                                         </span>
                                     </label>
                                     <label class="duration-radio cursor-pointer">
-                                        <input type="radio" name="duration" value="Pack de 5 vidéos" class="sr-only" checked>
+                                        <input type="radio" name="duration" value="pack5" class="sr-only" checked>
                                         <span class="flex flex-col items-center justify-center py-3.5 px-2 rounded-xl bg-midnight-950/85 border border-white/15 text-slate-300 hover:border-gold-400/55 transition-all text-center">
-                                            <strong class="font-display text-base">Pack 5 vidéos</strong>
-                                            <small class="text-[11px] opacity-80 mt-0.5">A/B Testing</small>
+                                            <strong data-i18n="dur4Title" class="font-display text-base">Pack 5 vidéos</strong>
+                                            <small data-i18n="dur4Sub" class="text-[11px] opacity-80 mt-0.5">A/B Testing</small>
                                         </span>
                                     </label>
                                 </div>
                             </div>
 
-                            <!-- Ligne 4 : Message / Détails sur le produit -->
                             <div>
-                                <label for="product-details" class="block text-sm font-medium text-slate-200 mb-2">
+                                <label for="product-details" data-i18n="labelDetails" class="block text-sm font-medium text-slate-200 mb-2">
                                     Message / Détails sur le produit
                                 </label>
                                 <textarea id="product-details" rows="4"
+                                          data-i18n-placeholder="phDetails"
                                           placeholder="Décrivez votre produit, l'ambiance souhaitée (luxe, dynamique, minimaliste...) et vos plateformes cibles (Meta Ads, TikTok, Reels)..."
                                           class="w-full px-4 py-3.5 rounded-xl bg-midnight-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-electric-400 focus:ring-2 focus:ring-electric-400/25 transition-all resize-y"></textarea>
                             </div>
 
-                            <!-- Bouton d'envoi WhatsApp -->
                             <button type="submit"
-                                    class="w-full flex items-center justify-center gap-3 py-4 px-8 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:brightness-110 shadow-[0_0_32px_rgba(16,185,129,0.42)] transition-all active:scale-[0.98]">
+                                    class="magnetic-btn w-full flex items-center justify-center gap-3 py-4 px-8 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:brightness-110 shadow-[0_0_36px_rgba(16,185,129,0.45)] transition-all active:scale-[0.98]">
                                 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.766.461 3.49 1.337 5.012L2 22l5.105-1.339a9.955 9.955 0 004.926 1.298h.004c5.52 0 10.012-4.492 10.012-10.013 0-2.675-1.042-5.19-2.934-7.081A9.946 9.946 0 0012.031 2zm5.825 14.172c-.246.693-1.434 1.326-1.988 1.409-.513.077-1.179.109-1.903-.121-.443-.141-1.01-.329-1.737-.644-3.058-1.322-5.055-4.406-5.208-4.61-.153-.204-1.242-1.653-1.242-3.153s.785-2.238 1.064-2.543c.279-.305.609-.382.812-.382.203 0 .406.002.584.011.187.009.439-.071.686.524.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.203-.153.331-.305.509-.153.178-.321.397-.458.533-.153.152-.312.318-.134.624.178.305.792 1.307 1.701 2.117 1.168 1.042 2.154 1.365 2.459 1.518.305.152.483.127.661-.077.178-.203.762-.891.965-1.196.203-.305.406-.254.686-.152.279.102 1.778.839 2.083.991.305.153.508.229.584.356.077.128.077.739-.169 1.432z"/>
                                 </svg>
-                                <span>Envoyer ma commande sur WhatsApp</span>
+                                <span data-i18n="formSubmit">Envoyer ma commande sur WhatsApp</span>
                             </button>
                         </form>
 
-                        <!-- Lien de secours au cas où le navigateur bloque les popups -->
                         <div id="order-fallback-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-100">
-                            <p class="text-sm">
+                            <p data-i18n="fallbackText" class="text-sm">
                                 Votre message est prêt ! Si WhatsApp ne s'est pas ouvert automatiquement, cliquez sur le bouton ci-dessous :
                             </p>
-                            <a id="order-fallback-link" href="#" target="_blank" rel="noopener noreferrer"
+                            <a id="order-fallback-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fallbackBtn"
                                class="inline-flex items-center gap-2 mt-3 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm transition-colors">
                                 Ouvrir WhatsApp maintenant ↗
                             </a>
@@ -1189,29 +1544,30 @@
                     <a href="#" class="font-display font-bold text-xl tracking-tight text-white">
                         CRÉATIVE <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-neon-400">AD</span>
                     </a>
-                    <p class="text-xs font-mono uppercase tracking-[0.18em] text-gold-400 mt-1">
+                    <p data-i18n="brandTagline" class="text-xs font-mono uppercase tracking-[0.18em] text-gold-400 mt-1">
                         PUBLICITÉS VIDÉO IA
                     </p>
-                    <p class="text-sm text-slate-400 mt-1.5">
+                    <p data-i18n="footerDesc" class="text-sm text-slate-400 mt-1.5">
                         Créatives vidéo 9:16 haute conversion pour marques e-commerce — Meta Ads, Reels &amp; TikTok.
                     </p>
                 </div>
 
                 <nav class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400">
-                    <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
-                    <a href="#methode" class="hover:text-white transition-colors">Méthode</a>
-                    <a href="#offres" class="hover:text-white transition-colors">Offres</a>
-                    <a href="#commander" class="hover:text-white transition-colors">Commander</a>
+                    <a href="#portfolio" data-i18n="navPortfolio" class="hover:text-white transition-colors">Portfolio</a>
+                    <a href="#comparatif" data-i18n="navCompare" class="hover:text-white transition-colors">Avantages</a>
+                    <a href="#methode" data-i18n="navMethod" class="hover:text-white transition-colors">Méthode</a>
+                    <a href="#offres" data-i18n="navOffers" class="hover:text-white transition-colors">Offres</a>
+                    <a href="#commander" data-i18n="navOrder" class="hover:text-white transition-colors">Commander</a>
                     <a href="https://wa.me/237689851408" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">
-                        <span>WhatsApp Direct ↗</span>
+                        <span data-i18n="footerWa">WhatsApp Direct ↗</span>
                     </a>
                 </nav>
             </div>
 
             <div class="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                <p>&copy; 2026 CRÉATIVE AD. Tous droits réservés.</p>
-                <p>Publicités Vidéo IA 9:16 &bull; Zéro Tournage Studio &bull; Livraison 48h</p>
+                <p data-i18n="footerCopy">&copy; 2026 CRÉATIVE AD. Tous droits réservés.</p>
+                <p data-i18n="footerBottom">Publicités Vidéo IA 9:16 &bull; Zéro Tournage Studio &bull; Livraison 48h</p>
             </div>
         </div>
     </footer>
@@ -1219,12 +1575,13 @@
     <!-- ========================================================= -->
     <!-- BOUTON FLOTTANT WHATSAPP ANIMÉ (BAS DROITE)               -->
     <!-- ========================================================= -->
-    <a href="https://wa.me/237689851408?text=Bonjour%20CR%C3%89ATIVE%20AD%20%F0%9F%91%8B%20Je%20souhaite%20obtenir%20un%20devis%20pour%20une%20publicit%C3%A9%20vid%C3%A9o%20par%20IA."
+    <a id="wa-float-link"
+       href="https://wa.me/237689851408?text=Bonjour%20CR%C3%89ATIVE%20AD%20%F0%9F%91%8B%20Je%20souhaite%20obtenir%20un%20devis%20pour%20une%20publicit%C3%A9%20vid%C3%A9o%20par%20IA."
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="Contacter CRÉATIVE AD sur WhatsApp"
+       aria-label="Contact CRÉATIVE AD on WhatsApp"
        class="fixed bottom-5 right-5 z-50 group flex items-center gap-3">
-        <span class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-midnight-900/95 border border-electric-400/40 text-xs font-semibold text-white shadow-glass-deep opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none">
+        <span data-i18n="waFloatTooltip" class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-midnight-900/95 border border-electric-400/40 text-xs font-semibold text-white shadow-glass-deep opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none">
             Discuter sur WhatsApp
         </span>
         <span class="wa-float-pulse relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-emerald-500 via-teal-400 to-electric-400 text-white group-hover:scale-110 transition-transform">
@@ -1245,50 +1602,531 @@
             </svg>
         </div>
         <div class="flex-1 min-w-0">
-            <p class="font-display font-bold text-sm text-white">Redirection vers WhatsApp</p>
-            <p class="text-xs text-slate-300 mt-0.5">Votre brief de commande pré-rempli est prêt.</p>
+            <p data-i18n="toastTitle" class="font-display font-bold text-sm text-white">Redirection vers WhatsApp</p>
+            <p data-i18n="toastDesc" class="text-xs text-slate-300 mt-0.5">Votre brief de commande pré-rempli est prêt.</p>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- MOTEUR JAVASCRIPT : PARTICULES, TYPEWRITER, 3D & WHATSAPP -->
+    <!-- MOTEUR JS PREMIUM : I18N, HOOK ROTATOR, DECODE, MAGNETIC  -->
     <!-- ========================================================= -->
     <script>
-        // Numéro WhatsApp officiel CRÉATIVE AD
         const WHATSAPP_NUMBER = "237689851408";
+        let currentLang = "fr";
+        let heroRotatorTimer = null;
 
         // ============================================================
-        // 1. TYPEWRITER AU SCROLL & COMPTEURS ANIMÉS
+        // 0. DICTIONNAIRE BILINGUE FR / EN COMPLET
         // ============================================================
-        function runTypewriter(el) {
-            if (el.dataset.typed === "true") return;
-            el.dataset.typed = "true";
-
-            const fullText = el.dataset.text || "";
-            const speed = parseInt(el.dataset.speed, 10) || 30;
-
-            const textSpan = document.createElement('span');
-            const cursorSpan = document.createElement('span');
-            cursorSpan.className = 'type-cursor';
-            cursorSpan.setAttribute('aria-hidden', 'true');
-
-            el.textContent = "";
-            el.appendChild(textSpan);
-            el.appendChild(cursorSpan);
-
-            let idx = 0;
-            function step() {
-                if (idx < fullText.length) {
-                    textSpan.textContent += fullText.charAt(idx);
-                    idx++;
-                    setTimeout(step, speed);
-                } else {
-                    cursorSpan.classList.add('cursor-done');
+        const TRANSLATIONS = {
+            fr: {
+                pageTitle: "CRÉATIVE AD — Publicités Vidéo IA pour Marques E-commerce",
+                pageDesc: "CRÉATIVE AD crée des publicités vidéo IA haute conversion au format 9:16 pour marques e-commerce. Rendu cinématographique, zéro tournage studio, livraison en 48h.",
+                brandTagline: "PUBLICITÉS VIDÉO IA",
+                navPortfolio: "Portfolio",
+                navCompare: "Avantages",
+                navMethod: "Méthode",
+                navOffers: "Offres",
+                navOrder: "Commander",
+                navCta: "Commander →",
+                heroFloatPill: "LIVRAISON EXPRESS 48H",
+                heroBadge: "STUDIO PUBLICITÉ VIDÉO IA • FORMAT 9:16 HAUTE CONVERSION",
+                heroLead: "Des publicités vidéo IA qui",
+                heroHooks: [
+                    "arrêtent le scroll en 1,5 seconde.",
+                    "remplacent un tournage à 10 000 €.",
+                    "transforment vos vues en ventes Meta."
+                ],
+                heroSubtitle: 'Transformez vos produits e-commerce en créatives cinématographiques pensées pour arrêter le scroll sur <strong class="text-white">Meta Ads</strong>, <strong class="text-white">Instagram Reels</strong> et <strong class="text-white">TikTok</strong> — livrées en <span class="text-gold-400 font-semibold">48h</span>, sans tournage, sans studio ni expédition de colis.',
+                heroCtaDemos: "Voir nos créatives",
+                heroCtaWa: "Commander sur WhatsApp",
+                trust1: "Zéro colis à envoyer",
+                trust2: "Droits publicitaires 100 % inclus",
+                trust3: "Format natif Meta & TikTok",
+                stat1Tag: "Performance",
+                stat1Label: "Taux d'attention / Hook Rate",
+                stat2Tag: "Budget Optimisé",
+                stat2Label: "Frais de tournage studio",
+                stat2Prefix: "",
+                stat2Suffix: " €",
+                stat3Tag: "Vélocité",
+                stat3Label: "Livraison rapide",
+                stat4Tag: "Sur-Mesure",
+                stat4Label: "Sur-mesure par IA",
+                marquee1: "RENDU CINÉMATOGRAPHIQUE 1080P",
+                marquee2: "ZÉRO TOURNAGE STUDIO",
+                marquee3: "LIVRAISON 48H",
+                portfolioBadge: "Portfolio • Format Vertical 9:16",
+                portfolioTitle: "Nos créatives vidéo IA en action",
+                portfolioSubtitle: "Découvrez nos 3 démonstrations publicitaires produites 100 % par intelligence artificielle : visuels luxe, animations cinématographiques et montage calibré pour la conversion.",
+                demo1Badge: "DÉMO #1 • 25 SEC • HORLOGERIE",
+                demo1Title: "Chronographe Luxe — KRONOS",
+                demo1Desc: "Éclaboussure d'eau au ralenti, zoom macro sur le cadran en acier brossé, reflets bleu électrique et packshot héroïque.",
+                demo2Badge: "DÉMO #2 • 20 SEC • COSMÉTIQUE",
+                demo2Title: "Sérum Visage Vitamine C — AURA C",
+                demo2Desc: "Hook visuel goutte dorée en macro, révélation produit sur pierre naturelle, éclat immédiat sur la peau et packshot lumineux.",
+                demo3Badge: "DÉMO #3 • 30 SEC • PARFUMERIE",
+                demo3Title: "Parfum d'Exception — NOCTURNE",
+                demo3Desc: "Nuage de brume scintillante, flacon verre fumé sur obsidienne, notes rares (oud, ambre, vanille) et sillage magnétique.",
+                watchYt: "Voir sur YouTube ↗",
+                compBadge: "Pourquoi les marques basculent",
+                compTitle: "Tournage Classique vs. CRÉATIVE AD",
+                compOldTitle: "Tournage Studio Classique",
+                compNewTag: "Agilité IA 48h",
+                compSpeed: "Délai de production",
+                compOldSpeed: "3 à 5 semaines",
+                compNewSpeed: "48 à 72 heures",
+                compCost: "Coût plateau / équipe / envoi",
+                compOldCost: "5 000 € – 15 000 €",
+                compNewCost: "0 € (100 % à distance)",
+                compTests: "Variations de hooks testables",
+                compOldTests: "1 à 2 angles max",
+                compNewTests: "5+ angles & décors illimités",
+                methodBadge: "Méthode Express",
+                methodTitle: "De votre fiche produit à vos pubs gagnantes",
+                methodSubtitle: "Un processus simple en 3 étapes, zéro logistique d'expédition et des créatives prêtes à tourner rapidement.",
+                step1Tag: "Brief Direct",
+                step1Title: "Partagez votre produit",
+                step1Desc: "Envoyez simplement le lien de votre boutique et quelques photos de votre produit via WhatsApp. Pas besoin d'envoyer de colis physique.",
+                step1Foot: "⚡ Mise en route immédiate sur WhatsApp",
+                step2Tag: "Studio IA",
+                step2Title: "Production IA cinématographique en 48h",
+                step2Desc: "Nous écrivons des hooks percutants, générons vos décors de luxe, animons chaque plan en 1080p et finalisons le montage avec sound design.",
+                step2Foot: "🎬 Qualité studio livrée sous 48 heures",
+                step3Tag: "Conversion",
+                step3Title: "Lancez vos pubs Meta / TikTok et convertissez",
+                step3Desc: "Recevez vos vidéos 9:16 prêtes à diffuser sur Facebook Ads, Instagram Reels et TikTok Ads pour capter l'attention et booster vos ventes.",
+                step3Foot: "🚀 Prêt à scaler vos campagnes e-commerce",
+                offersBadge: "Formules Sur Mesure",
+                offersTitle: "Choisissez votre formule créative",
+                offersSubtitle: 'Chaque marque a ses propres objectifs. Sélectionnez la formule adaptée et obtenez votre <strong class="text-white">devis personnalisé</strong> en quelques minutes sur WhatsApp.',
+                customQuoteBadge: "Sur devis",
+                customPricingLabel: "Tarif sur devis",
+                popularBadge: "★ Populaire • Recommandé",
+                offer1Tag: "Démarrage Rapide",
+                offer1Title: "Vidéo Test Découverte",
+                offer1Desc: "Idéal pour tester la puissance des publicités vidéo IA sur votre produit phare sans engagement.",
+                offer1F1: "<strong>1 publicité vidéo IA</strong> (20 à 30 secondes)",
+                offer1F2: "Format vertical <strong>9:16 Full HD 1080p</strong>",
+                offer1F3: "Script d'accroche, transitions pro & sound design",
+                offer1F4: "<strong>Livraison express en 48h</strong>",
+                offer2Tag: "Scaling & A/B Testing",
+                offer2Title: "Pack Croissance E-commerce",
+                offer2Desc: "Le format le plus rentable pour tester plusieurs angles marketing et scaler vos campagnes Meta & TikTok Ads.",
+                offer2F1: "<strong>5 déclinaisons vidéo IA</strong> haute conversion",
+                offer2F2: "<strong>Hooks variés</strong> pour tester ce qui génère le meilleur ROAS",
+                offer2F3: "Optimisé <strong>9:16 1080p</strong> pour Meta Ads, Reels & TikTok",
+                offer2F4: "Sound design cinématographique & textes dynamiques",
+                offer2F5: "Production prioritaire & suivi direct WhatsApp",
+                offer3Tag: "Flux Continu",
+                offer3Title: "Partenariat Mensuel Agence",
+                offer3Desc: "Alimentez vos comptes publicitaires chaque mois avec un flux constant de nouvelles créatives IA gagnantes.",
+                offer3F1: "<strong>Flux continu</strong> de nouvelles créatives IA chaque mois",
+                offer3F2: "Renouvellement permanent contre la <strong>fatigue publicitaire</strong>",
+                offer3F3: "Déclinaisons sur plusieurs produits de votre catalogue",
+                offer3F4: "Accompagnement dédié & livraison prioritaire",
+                offerCta: "Commander",
+                faqBadge: "Questions Fréquentes",
+                faqTitle: "Tout ce que vous devez savoir",
+                faq1Q: "Dois-je vous envoyer mon produit physique par colis ?",
+                faq1A: "Non, jamais. De simples photos propres de votre produit (ou le lien de votre boutique Shopify/WooCommerce) nous suffisent pour recréer votre produit avec fidélité dans des décors cinématographiques sur-mesure.",
+                faq2Q: "Quel est le délai exact de livraison et comment se passe le paiement ?",
+                faq2A: "Votre première créative est livrée en 48 à 72 heures ouvrées après validation du brief. Le règlement s'effectue en deux temps : 50 % d'acompte au démarrage sur facture, et 50 % uniquement à la validation finale.",
+                faq3Q: "Avons-nous tous les droits pour diffuser en publicité payante ?",
+                faq3A: "Oui, à 100 %. Dès le solde réglé, vous détenez l'intégralité des droits commerciaux et publicitaires pour diffuser vos vidéos sans limite sur Meta Ads, TikTok Ads, Instagram Reels, YouTube Shorts et votre site.",
+                formBadge: "Commande Directe WhatsApp",
+                formTitle: "Lancez votre publicité vidéo IA",
+                formSubtitle: "Remplissez ce brief en 30 secondes : votre message est préparé automatiquement et envoyé sur notre WhatsApp pour recevoir votre devis rapide.",
+                labelName: "Nom / Prénom",
+                phName: "Ex : Lucas Martin",
+                labelBrand: "Nom de la marque",
+                phBrand: "Ex : Maison Aura",
+                labelShop: "Lien du site ou boutique",
+                phShop: "Ex : https://ma-boutique.com",
+                labelOffer: "Offre souhaitée",
+                optTest: "Vidéo Test Découverte (Sur devis)",
+                optGrowth: "Pack Croissance E-commerce (Sur devis)",
+                optRetainer: "Partenariat Mensuel Agence (Sur devis)",
+                labelDuration: "Durée souhaitée",
+                dur1Sub: "Format court",
+                dur2Sub: "Standard Ads",
+                dur3Sub: "Storytelling",
+                dur4Title: "Pack 5 vidéos",
+                dur4Sub: "A/B Testing",
+                labelDetails: "Message / Détails sur le produit",
+                phDetails: "Décrivez votre produit, l'ambiance souhaitée (luxe, dynamique, minimaliste...) et vos plateformes cibles (Meta Ads, TikTok, Reels)...",
+                formSubmit: "Envoyer ma commande sur WhatsApp",
+                fallbackText: "Votre message est prêt ! Si WhatsApp ne s'est pas ouvert automatiquement, cliquez sur le bouton ci-dessous :",
+                fallbackBtn: "Ouvrir WhatsApp maintenant ↗",
+                footerDesc: "Créatives vidéo 9:16 haute conversion pour marques e-commerce — Meta Ads, Reels & TikTok.",
+                footerWa: "WhatsApp Direct ↗",
+                footerCopy: "© 2026 CRÉATIVE AD. Tous droits réservés.",
+                footerBottom: "Publicités Vidéo IA 9:16 • Zéro Tournage Studio • Livraison 48h",
+                waFloatTooltip: "Discuter sur WhatsApp",
+                waFloatPrefill: "Bonjour CRÉATIVE AD 👋 Je souhaite obtenir un devis pour une publicité vidéo par IA.",
+                toastTitle: "Redirection vers WhatsApp",
+                toastDesc: "Votre brief de commande pré-rempli est prêt.",
+                errName: "Merci de renseigner votre nom et prénom pour continuer.",
+                errBrand: "Merci de renseigner le nom de votre marque.",
+                waOrderHeader: "🚀 *NOUVELLE COMMANDE — CRÉATIVE AD*",
+                waOrderIntro: "Bonjour, je souhaite obtenir un devis personnalisé pour ma publicité vidéo IA :",
+                waLblName: "👤 *Nom / Prénom :*",
+                waLblBrand: "🏷️ *Marque :*",
+                waLblShop: "🔗 *Site / Boutique :*",
+                waShopEmpty: "À partager sur WhatsApp",
+                waLblOffer: "🎬 *Offre souhaitée :*",
+                waLblDuration: "⏱️ *Durée souhaitée :*",
+                waLblDetails: "📝 *Détails sur le produit :*",
+                waDetailsEmpty: "À définir ensemble",
+                offerLabels: {
+                    test: "Vidéo Test Découverte (Sur devis)",
+                    growth: "Pack Croissance E-commerce (Sur devis)",
+                    retainer: "Partenariat Mensuel Agence (Sur devis)"
+                },
+                durationLabels: {
+                    "20s": "20 sec",
+                    "25s": "25 sec",
+                    "30s": "30 sec",
+                    "pack5": "Pack de 5 vidéos"
+                }
+            },
+            en: {
+                pageTitle: "CRÉATIVE AD — High-Converting AI Video Ads for E-commerce Brands",
+                pageDesc: "CRÉATIVE AD produces high-converting 9:16 AI video ads for e-commerce brands. Cinematic studio look, zero physical shoots, 48h delivery.",
+                brandTagline: "AI VIDEO ADS STUDIO",
+                navPortfolio: "Portfolio",
+                navCompare: "Why Us",
+                navMethod: "Process",
+                navOffers: "Packages",
+                navOrder: "Order",
+                navCta: "Get a Quote →",
+                heroFloatPill: "48H EXPRESS DELIVERY",
+                heroBadge: "AI VIDEO AD STUDIO • HIGH-CONVERTING 9:16 FORMAT",
+                heroLead: "AI Video Ads That",
+                heroHooks: [
+                    "stop the scroll in 1.5 seconds.",
+                    "replace $10,000 studio shoots.",
+                    "turn views into Meta Ads sales."
+                ],
+                heroSubtitle: 'Turn your e-commerce products into cinematic scroll-stopping creatives engineered for <strong class="text-white">Meta Ads</strong>, <strong class="text-white">Instagram Reels</strong>, and <strong class="text-white">TikTok</strong> — delivered in <span class="text-gold-400 font-semibold">48h</span>, with zero studio costs or product shipping.',
+                heroCtaDemos: "Watch Our Demos",
+                heroCtaWa: "Order on WhatsApp",
+                trust1: "Zero product shipping",
+                trust2: "100% paid-ad rights included",
+                trust3: "Native Meta & TikTok format",
+                stat1Tag: "Performance",
+                stat1Label: "Thumbstop / Hook Rate",
+                stat2Tag: "Zero Overhead",
+                stat2Label: "Studio shooting costs",
+                stat2Prefix: "$",
+                stat2Suffix: "",
+                stat3Tag: "Fast Turnaround",
+                stat3Label: "Express delivery",
+                stat4Tag: "Custom-Built",
+                stat4Label: "Tailored AI production",
+                marquee1: "1080P CINEMATIC QUALITY",
+                marquee2: "ZERO STUDIO SHOOTS",
+                marquee3: "48H EXPRESS DELIVERY",
+                portfolioBadge: "Portfolio • Vertical 9:16 Format",
+                portfolioTitle: "Our AI Video Creatives in Action",
+                portfolioSubtitle: "Explore 3 ad demos produced 100% with AI: luxury visuals, cinematic motion, and conversion-focused editing built to lower your CPA.",
+                demo1Badge: "DEMO #1 • 25 SEC • WATCHES",
+                demo1Title: "Luxury Chronograph — KRONOS",
+                demo1Desc: "Slow-motion water splash, macro zoom on brushed steel dial, electric blue reflections, and heroic end-frame packshot.",
+                demo2Badge: "DEMO #2 • 20 SEC • SKINCARE",
+                demo2Title: "Vitamin C Face Serum — AURA C",
+                demo2Desc: "Golden macro droplet hook, product reveal on natural stone, instant skin glow transition, and luminous packshot.",
+                demo3Badge: "DEMO #3 • 30 SEC • FRAGRANCE",
+                demo3Title: "Luxury Fragrance — NOCTURNE",
+                demo3Desc: "Shimmering mist cloud, smoked glass bottle on obsidian stone, rare notes (oud, amber, vanilla), and magnetic aura.",
+                watchYt: "Watch on YouTube ↗",
+                compBadge: "Why DTC brands switch",
+                compTitle: "Traditional Shoot vs. CRÉATIVE AD",
+                compOldTitle: "Traditional Studio Shoot",
+                compNewTag: "48h AI Agility",
+                compSpeed: "Production timeline",
+                compOldSpeed: "3 to 5 weeks",
+                compNewSpeed: "48 to 72 hours",
+                compCost: "Studio / crew / shipping cost",
+                compOldCost: "$5,000 – $15,000+",
+                compNewCost: "$0 (100% remote)",
+                compTests: "Testable hook variations",
+                compOldTests: "1 to 2 angles max",
+                compNewTests: "5+ angles & unlimited scenes",
+                methodBadge: "Express Process",
+                methodTitle: "From Product Page to Winning Ads",
+                methodSubtitle: "A simple 3-step workflow, zero product shipping logistics, and ready-to-scale creatives in 48 hours.",
+                step1Tag: "Quick Brief",
+                step1Title: "Share Your Product",
+                step1Desc: "Simply send your store URL and a few product photos via WhatsApp. No need to ship physical inventory.",
+                step1Foot: "⚡ Instant kickoff on WhatsApp",
+                step2Tag: "AI Studio",
+                step2Title: "Cinematic AI Production in 48h",
+                step2Desc: "We script high-retention hooks, craft luxury environments, animate every shot in 1080p, and finish with pro sound design.",
+                step2Foot: "🎬 Studio-grade ads delivered in 48h",
+                step3Tag: "Scale",
+                step3Title: "Launch on Meta & TikTok and Convert",
+                step3Desc: "Receive ready-to-run 9:16 creatives optimized for Facebook Ads, Instagram Reels, and TikTok Ads to boost ROAS.",
+                step3Foot: "🚀 Built to scale e-commerce campaigns",
+                offersBadge: "Tailored Packages",
+                offersTitle: "Choose Your Creative Package",
+                offersSubtitle: 'Every e-commerce brand has different goals. Pick your format and get a <strong class="text-white">custom quote</strong> in minutes on WhatsApp.',
+                customQuoteBadge: "Custom Quote",
+                customPricingLabel: "Custom pricing",
+                popularBadge: "★ Most Popular • Recommended",
+                offer1Tag: "Fast Test",
+                offer1Title: "Discovery Test Video",
+                offer1Desc: "Perfect to test the performance of AI video ads on your hero product with zero long-term commitment.",
+                offer1F1: "<strong>1 AI video ad</strong> (20 to 30 seconds)",
+                offer1F2: "Vertical <strong>9:16 Full HD 1080p</strong> format",
+                offer1F3: "Scroll-stopping hook, pro editing & sound design",
+                offer1F4: "<strong>48h express delivery</strong>",
+                offer2Tag: "Scaling & A/B Testing",
+                offer2Title: "E-commerce Growth Pack",
+                offer2Desc: "The highest-ROI pack to test multiple marketing angles and scale your Meta & TikTok ad accounts.",
+                offer2F1: "<strong>5 high-converting AI video variations</strong>",
+                offer2F2: "<strong>Multiple hooks</strong> to identify your highest-ROAS winner",
+                offer2F3: "Optimized <strong>9:16 1080p</strong> for Meta Ads, Reels & TikTok",
+                offer2F4: "Cinematic sound design & dynamic captions",
+                offer2F5: "Priority turnaround & direct WhatsApp support",
+                offer3Tag: "Monthly Flow",
+                offer3Title: "Monthly Agency Retainer",
+                offer3Desc: "Feed your ad accounts every month with a steady pipeline of fresh, high-converting AI creatives.",
+                offer3F1: "<strong>Consistent monthly batch</strong> of new AI video ads",
+                offer3F2: "Continuous refreshes to beat <strong>ad fatigue</strong>",
+                offer3F3: "Creatives across multiple products in your catalog",
+                offer3F4: "Dedicated creative partner & priority delivery",
+                offerCta: "Request Quote",
+                faqBadge: "Quick Answers",
+                faqTitle: "Everything You Need to Know",
+                faq1Q: "Do I need to ship physical products to you?",
+                faq1A: "Never. Clean product photos or your Shopify/WooCommerce store link are all we need to faithfully recreate your product in custom cinematic scenes.",
+                faq2Q: "What is the exact turnaround time and payment structure?",
+                faq2A: "Your first video creative is delivered within 48–72 business hours after brief approval. Payment is split 50% upfront by invoice to start production, and 50% upon final approval.",
+                faq3Q: "Do we get full commercial rights for paid ads?",
+                faq3A: "100% yes. Once final payment is complete, you own full commercial usage rights to run the creatives across Meta Ads, TikTok Ads, Instagram Reels, YouTube Shorts, and your store.",
+                formBadge: "Direct WhatsApp Brief",
+                formTitle: "Launch Your AI Video Ad",
+                formSubtitle: "Fill out this 30-second brief: your pre-filled message opens directly in WhatsApp so we can send your custom quote fast.",
+                labelName: "Full Name",
+                phName: "e.g., James Carter",
+                labelBrand: "Brand Name",
+                phBrand: "e.g., Maison Aura",
+                labelShop: "Store / Website URL",
+                phShop: "e.g., https://yourbrand.com",
+                labelOffer: "Selected Package",
+                optTest: "Discovery Test Video (Custom Quote)",
+                optGrowth: "E-commerce Growth Pack (Custom Quote)",
+                optRetainer: "Monthly Agency Retainer (Custom Quote)",
+                labelDuration: "Preferred Format",
+                dur1Sub: "Short & punchy",
+                dur2Sub: "Standard Ads",
+                dur3Sub: "Storytelling",
+                dur4Title: "5-Video Pack",
+                dur4Sub: "A/B Testing",
+                labelDetails: "Product Details / Notes",
+                phDetails: "Tell us about your product, desired vibe (luxury, bold, minimalist...), and target channels (Meta Ads, TikTok, Reels)...",
+                formSubmit: "Send Brief on WhatsApp",
+                fallbackText: "Your brief is ready! If WhatsApp didn't open automatically, click the button below:",
+                fallbackBtn: "Open WhatsApp Now ↗",
+                footerDesc: "High-converting 9:16 AI video creatives for e-commerce brands — Meta Ads, Reels & TikTok.",
+                footerWa: "Direct WhatsApp ↗",
+                footerCopy: "© 2026 CRÉATIVE AD. All rights reserved.",
+                footerBottom: "9:16 AI Video Ads • Zero Studio Shoots • 48h Delivery",
+                waFloatTooltip: "Chat on WhatsApp",
+                waFloatPrefill: "Hi CRÉATIVE AD 👋 I would like a custom quote for an AI video ad for my brand.",
+                toastTitle: "Opening WhatsApp",
+                toastDesc: "Your pre-filled creative brief is ready.",
+                errName: "Please enter your full name to continue.",
+                errBrand: "Please enter your brand name.",
+                waOrderHeader: "🚀 *NEW ORDER BRIEF — CRÉATIVE AD*",
+                waOrderIntro: "Hi, I would like a custom quote for an AI video ad:",
+                waLblName: "👤 *Name:*",
+                waLblBrand: "🏷️ *Brand:*",
+                waLblShop: "🔗 *Website:*",
+                waShopEmpty: "Will share on WhatsApp",
+                waLblOffer: "🎬 *Package:*",
+                waLblDuration: "⏱️ *Format:*",
+                waLblDetails: "📝 *Product details:*",
+                waDetailsEmpty: "To discuss together",
+                offerLabels: {
+                    test: "Discovery Test Video (Custom Quote)",
+                    growth: "E-commerce Growth Pack (Custom Quote)",
+                    retainer: "Monthly Agency Retainer (Custom Quote)"
+                },
+                durationLabels: {
+                    "20s": "20 sec",
+                    "25s": "25 sec",
+                    "30s": "30 sec",
+                    "pack5": "5-Video Pack"
                 }
             }
-            step();
+        };
+
+        // ============================================================
+        // 1. MOTEUR DE HOOK ROTATIF CINÉTIQUE (HERO)
+        // ============================================================
+        function startHeroRotator() {
+            const el = document.getElementById("hero-rotator");
+            if (!el) return;
+            if (heroRotatorTimer) clearTimeout(heroRotatorTimer);
+
+            const phrases = TRANSLATIONS[currentLang].heroHooks;
+            let phraseIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+
+            function tick() {
+                const currentPhrase = phrases[phraseIdx];
+                if (!isDeleting) {
+                    charIdx++;
+                    el.textContent = currentPhrase.slice(0, charIdx);
+                    if (charIdx === currentPhrase.length) {
+                        isDeleting = true;
+                        heroRotatorTimer = setTimeout(tick, 2200);
+                        return;
+                    }
+                    heroRotatorTimer = setTimeout(tick, 34);
+                } else {
+                    charIdx--;
+                    el.textContent = currentPhrase.slice(0, charIdx);
+                    if (charIdx === 0) {
+                        isDeleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                        heroRotatorTimer = setTimeout(tick, 280);
+                        return;
+                    }
+                    heroRotatorTimer = setTimeout(tick, 18);
+                }
+            }
+            el.textContent = "";
+            tick();
         }
 
+        // ============================================================
+        // 2. EFFET CYBER-DECODE + TYPEWRITER SUR LES TITRES DE SECTIONS
+        // ============================================================
+        const CIPHER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/&%";
+
+        function runCyberDecode(el) {
+            if (el.dataset.decoded === "true") return;
+            el.dataset.decoded = "true";
+
+            const targetText = el.dataset.text || "";
+            if (el._decodeFrame) cancelAnimationFrame(el._decodeFrame);
+
+            let revealIndex = 0;
+            let tickCount = 0;
+
+            function animate() {
+                tickCount++;
+                if (tickCount % 2 === 0 && revealIndex < targetText.length) {
+                    revealIndex += 1;
+                }
+
+                const locked = targetText.slice(0, revealIndex);
+                let scrambled = "";
+                const scrambleWindow = Math.min(3, targetText.length - revealIndex);
+
+                for (let i = 0; i < scrambleWindow; i++) {
+                    const ch = targetText[revealIndex + i];
+                    if (ch === " ") {
+                        scrambled += " ";
+                    } else {
+                        scrambled += CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
+                    }
+                }
+
+                el.innerHTML = `${locked}${scrambled ? `<span class="cipher-glyph">${scrambled}</span>` : ""}`;
+
+                if (revealIndex < targetText.length) {
+                    el._decodeFrame = requestAnimationFrame(animate);
+                } else {
+                    el.textContent = targetText;
+                }
+            }
+            el._decodeFrame = requestAnimationFrame(animate);
+        }
+
+        // ============================================================
+        // 3. GESTION BILINGUE FR / EN
+        // ============================================================
+        function detectInitialLanguage() {
+            const params = new URLSearchParams(window.location.search);
+            const urlLang = params.get("lang");
+            if (urlLang === "fr" || urlLang === "en") return urlLang;
+
+            const saved = localStorage.getItem("creative_ad_lang");
+            if (saved === "fr" || saved === "en") return saved;
+
+            const browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+            return browserLang.startsWith("fr") ? "fr" : "en";
+        }
+
+        function setLanguage(lang, isInitial = false) {
+            if (!TRANSLATIONS[lang]) return;
+            currentLang = lang;
+            localStorage.setItem("creative_ad_lang", lang);
+
+            const t = TRANSLATIONS[lang];
+            document.documentElement.lang = lang;
+            document.title = t.pageTitle;
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute("content", t.pageDesc);
+
+            const btnFr = document.getElementById("lang-btn-fr");
+            const btnEn = document.getElementById("lang-btn-en");
+            if (btnFr && btnEn) {
+                btnFr.classList.toggle("active", lang === "fr");
+                btnEn.classList.toggle("active", lang === "en");
+            }
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            document.querySelectorAll("[data-i18n-html]").forEach(el => {
+                const key = el.getAttribute("data-i18n-html");
+                if (t[key] !== undefined) el.innerHTML = t[key];
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (t[key] !== undefined) el.setAttribute("placeholder", t[key]);
+            });
+
+            const zeroCost = document.getElementById("stat-zero-cost");
+            if (zeroCost) {
+                zeroCost.dataset.prefix = t.stat2Prefix;
+                zeroCost.dataset.suffix = t.stat2Suffix;
+                zeroCost.textContent = `${t.stat2Prefix}0${t.stat2Suffix}`;
+            }
+
+            const waFloat = document.getElementById("wa-float-link");
+            if (waFloat) {
+                waFloat.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waFloatPrefill)}`;
+            }
+
+            document.querySelectorAll("[data-i18n-decode]").forEach(el => {
+                const key = el.getAttribute("data-i18n-decode");
+                if (t[key] !== undefined) {
+                    el.dataset.text = t[key];
+                    if (el.parentElement) el.parentElement.setAttribute("aria-label", t[key]);
+                    if (!isInitial) {
+                        if (el._decodeFrame) cancelAnimationFrame(el._decodeFrame);
+                        el.dataset.decoded = "false";
+                        runCyberDecode(el);
+                    }
+                }
+            });
+
+            startHeroRotator();
+        }
+
+        // ============================================================
+        // 4. COMPTEURS, RÉVÉLATIONS, BARRES COMPARATIVES & FAQ
+        // ============================================================
         function animateCounter(el) {
             if (el.dataset.counted === "true") return;
             el.dataset.counted = "true";
@@ -1310,46 +2148,44 @@
                 const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
                 const current = Math.round(eased * target);
                 el.textContent = `${prefix}${current}${suffix}`;
-                if (progress < 1) {
-                    requestAnimationFrame(update);
-                }
+                if (progress < 1) requestAnimationFrame(update);
             }
             requestAnimationFrame(update);
         }
 
-        function initScrollObservers() {
-            // Typewriter immédiat sur le titre Hero
-            document.querySelectorAll('.typewriter-target[data-immediate="true"]').forEach(el => {
-                setTimeout(() => runTypewriter(el), 160);
-            });
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
 
-            // Typewriter déclenché au scroll sur les titres de sections
-            const typeObserver = new IntersectionObserver((entries, obs) => {
+        function initScrollObservers() {
+            const decodeObserver = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        runTypewriter(entry.target);
+                        runCyberDecode(entry.target);
                         obs.unobserve(entry.target);
                     }
                 });
             }, { threshold: 0.2, rootMargin: '0px 0px -30px 0px' });
 
-            document.querySelectorAll('.typewriter-target:not([data-immediate="true"])').forEach(el => {
-                typeObserver.observe(el);
-            });
+            document.querySelectorAll('.decode-target').forEach(el => decodeObserver.observe(el));
 
-            // Révélation cinétique des cartes
             const revealObserver = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
+                        entry.target.querySelectorAll('.compare-bar-fill').forEach(bar => {
+                            setTimeout(() => { bar.style.width = bar.dataset.width || '0%'; }, 140);
+                        });
                         obs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+            }, { threshold: 0.12, rootMargin: '0px 0px -25px 0px' });
 
             document.querySelectorAll('.reveal-kinetic').forEach(el => revealObserver.observe(el));
 
-            // Compteurs animés au scroll
             const counterObserver = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1363,7 +2199,7 @@
         }
 
         // ============================================================
-        // 2. HALO CURSEUR + EFFET D'INCLINAISON 3D (DESKTOP)
+        // 5. HALO CURSEUR, BOUTONS MAGNÉTIQUES & 3D TILT (DESKTOP)
         // ============================================================
         function initPointerEffects() {
             const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -1394,23 +2230,34 @@
             }
             animateSpotlight();
 
-            // Inclinaison 3D & spotlight sur les cartes
+            // Boutons magnétiques
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+                    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+                    btn.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.02)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                });
+            });
+
+            // 3D Tilt cartes
             document.querySelectorAll('.glass-card, .tilt-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
                     const rect = card.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
-
                     card.style.setProperty('--mouse-x', `${x}px`);
                     card.style.setProperty('--mouse-y', `${y}px`);
 
                     if (card.classList.contains('tilt-card')) {
-                        const rotateY = ((x / rect.width) - 0.5) * 10;
-                        const rotateX = ((y / rect.height) - 0.5) * -10;
+                        const rotateY = ((x / rect.width) - 0.5) * 9;
+                        const rotateX = ((y / rect.height) - 0.5) * -9;
                         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
                     }
                 });
-
                 card.addEventListener('mouseleave', () => {
                     if (card.classList.contains('tilt-card')) {
                         card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
@@ -1418,7 +2265,7 @@
                 });
             });
 
-            // Inclinaison 3D douce sur les smartphones 9:16 (n'entrave jamais l'iframe)
+            // 3D Tilt doux sur smartphones 9:16
             document.querySelectorAll('.tilt-frame').forEach(frame => {
                 frame.addEventListener('mousemove', (e) => {
                     const rect = frame.getBoundingClientRect();
@@ -1428,7 +2275,6 @@
                     const rotateX = ((y / rect.height) - 0.5) * -6;
                     frame.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
                 });
-
                 frame.addEventListener('mouseleave', () => {
                     frame.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
                 });
@@ -1436,18 +2282,15 @@
         }
 
         // ============================================================
-        // 3. CANVAS INTERACTIF : RÉSEAU DE PARTICULES NEURALES
+        // 6. CANVAS INTERACTIF : PARTICULES NEURALES + ONDES LUMINEUSES
         // ============================================================
         function initNeuralCanvas() {
             const canvas = document.getElementById('neural-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
-            let width = 0;
-            let height = 0;
-            let particles = [];
-            const mouse = { x: null, y: null, radius: 150 };
-            let waveTime = 0;
+            let width = 0, height = 0, particles = [], waveTime = 0;
+            const mouse = { x: null, y: null, radius: 160 };
 
             function resizeCanvas() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1459,58 +2302,48 @@
                 canvas.style.height = `${height}px`;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                // Densité adaptée pour une fluidité optimale sur mobile et desktop
-                const count = width < 640 ? 30 : (width < 1024 ? 52 : 76);
+                const count = width < 640 ? 32 : (width < 1024 ? 54 : 82);
                 particles = [];
                 for (let i = 0; i < count; i++) {
                     const rand = Math.random();
-                    let rgb = '0, 212, 255'; // Bleu électrique
-                    if (rand > 0.55 && rand <= 0.88) rgb = '139, 92, 246'; // Violet néon
-                    else if (rand > 0.88) rgb = '250, 204, 21'; // Or néon
+                    let rgb = '0, 212, 255';
+                    if (rand > 0.52 && rand <= 0.86) rgb = '139, 92, 246';
+                    else if (rand > 0.86) rgb = '250, 204, 21';
 
                     particles.push({
                         x: Math.random() * width,
                         y: Math.random() * height,
                         vx: (Math.random() - 0.5) * 0.45,
                         vy: (Math.random() - 0.5) * 0.45,
-                        size: Math.random() * 1.9 + 0.85,
+                        size: Math.random() * 2 + 0.85,
                         color: rgb
                     });
                 }
             }
 
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            }, { passive: true });
-
-            window.addEventListener('mouseout', () => {
-                mouse.x = null;
-                mouse.y = null;
-            });
-
+            window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
             window.addEventListener('resize', resizeCanvas);
             resizeCanvas();
 
             function draw() {
                 ctx.clearRect(0, 0, width, height);
-                waveTime += 0.007;
+                waveTime += 0.0075;
 
-                // Ondes lumineuses subtiles en arrière-plan
                 for (let w = 0; w < 2; w++) {
                     ctx.beginPath();
-                    const baseY = height * (0.32 + w * 0.36);
+                    const baseY = height * (0.3 + w * 0.38);
                     for (let x = 0; x <= width; x += 28) {
-                        const y = baseY + Math.sin(x * 0.003 + waveTime * (1.2 + w * 0.45)) * 34;
+                        const y = baseY + Math.sin(x * 0.003 + waveTime * (1.2 + w * 0.45)) * 36;
                         if (x === 0) ctx.moveTo(x, y);
                         else ctx.lineTo(x, y);
                     }
-                    ctx.strokeStyle = w === 0 ? 'rgba(0, 212, 255, 0.05)' : 'rgba(168, 85, 247, 0.05)';
+                    ctx.strokeStyle = w === 0 ? 'rgba(0, 212, 255, 0.055)' : 'rgba(168, 85, 247, 0.055)';
                     ctx.lineWidth = 1.4;
                     ctx.stroke();
                 }
 
-                const maxDist = width < 640 ? 96 : 134;
+                const maxDist = width < 640 ? 96 : 138;
 
                 for (let i = 0; i < particles.length; i++) {
                     const p = particles[i];
@@ -1520,28 +2353,27 @@
                     if (p.x < 0 || p.x > width) p.vx *= -1;
                     if (p.y < 0 || p.y > height) p.vy *= -1;
 
-                    // Interaction douce avec le curseur
                     if (mouse.x !== null && mouse.y !== null) {
                         const dx = mouse.x - p.x;
                         const dy = mouse.y - p.y;
                         const dist = Math.hypot(dx, dy);
                         if (dist < mouse.radius && dist > 0) {
                             const force = (mouse.radius - dist) / mouse.radius;
-                            p.x -= (dx / dist) * force * 1.5;
-                            p.y -= (dy / dist) * force * 1.5;
+                            p.x -= (dx / dist) * force * 1.6;
+                            p.y -= (dy / dist) * force * 1.6;
                         }
                     }
 
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${p.color}, 0.8)`;
+                    ctx.fillStyle = `rgba(${p.color}, 0.85)`;
                     ctx.fill();
 
                     for (let j = i + 1; j < particles.length; j++) {
                         const q = particles[j];
                         const dist = Math.hypot(p.x - q.x, p.y - q.y);
                         if (dist < maxDist) {
-                            const alpha = (1 - dist / maxDist) * 0.22;
+                            const alpha = (1 - dist / maxDist) * 0.24;
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(q.x, q.y);
@@ -1551,15 +2383,13 @@
                         }
                     }
                 }
-
                 requestAnimationFrame(draw);
             }
-
             draw();
         }
 
         // ============================================================
-        // 4. BARRE DE PROGRESSION & MENU MOBILE
+        // 7. BARRE DE PROGRESSION, MENU MOBILE & FORMULAIRE WHATSAPP
         // ============================================================
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -1580,13 +2410,8 @@
             mobileBtn.setAttribute('aria-expanded', String(menuOpen));
             iconHam.classList.toggle('hidden', menuOpen);
             iconClose.classList.toggle('hidden', !menuOpen);
-            if (menuOpen) {
-                mobileDrawer.style.maxHeight = '380px';
-                mobileDrawer.style.opacity = '1';
-            } else {
-                mobileDrawer.style.maxHeight = '0px';
-                mobileDrawer.style.opacity = '0';
-            }
+            mobileDrawer.style.maxHeight = menuOpen ? '420px' : '0px';
+            mobileDrawer.style.opacity = menuOpen ? '1' : '0';
         }
 
         mobileBtn.addEventListener('click', () => toggleMobileMenu());
@@ -1594,29 +2419,21 @@
             link.addEventListener('click', () => toggleMobileMenu(false));
         });
 
-        // Pré-sélection de l'offre + défilement doux vers le formulaire
-        function selectOfferAndScroll(offerValue, optionalDuration) {
+        function selectOfferAndScroll(offerKey, optionalDurationKey) {
             const select = document.getElementById('offer-select');
             if (select) {
-                select.value = offerValue;
+                select.value = offerKey;
                 select.classList.add('ring-2', 'ring-gold-400');
                 setTimeout(() => select.classList.remove('ring-2', 'ring-gold-400'), 1600);
             }
-
-            if (optionalDuration) {
-                const targetRadio = document.querySelector(`input[name="duration"][value="${optionalDuration}"]`);
+            if (optionalDurationKey) {
+                const targetRadio = document.querySelector(`input[name="duration"][value="${optionalDurationKey}"]`);
                 if (targetRadio) targetRadio.checked = true;
             }
-
             const formSection = document.getElementById('commander');
-            if (formSection) {
-                formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // ============================================================
-        // 5. FORMULAIRE DE COMMANDE -> WHATSAPP (237689851408)
-        // ============================================================
         let toastTimer = null;
         function showToast() {
             const toast = document.getElementById('toast-notification');
@@ -1628,14 +2445,14 @@
 
         document.getElementById('whatsapp-order-form').addEventListener('submit', function (event) {
             event.preventDefault();
-
             try {
+                const t = TRANSLATIONS[currentLang];
                 const clientName = document.getElementById('client-name').value.trim();
                 const brandName = document.getElementById('brand-name').value.trim();
                 const shopLink = document.getElementById('shop-link').value.trim();
-                const offer = document.getElementById('offer-select').value;
+                const offerKey = document.getElementById('offer-select').value;
                 const durationRadio = document.querySelector('input[name="duration"]:checked');
-                const duration = durationRadio ? durationRadio.value : 'Pack de 5 vidéos';
+                const durationKey = durationRadio ? durationRadio.value : 'pack5';
                 const details = document.getElementById('product-details').value.trim();
 
                 const errorBox = document.getElementById('form-error');
@@ -1644,15 +2461,14 @@
                 const fallbackLink = document.getElementById('order-fallback-link');
 
                 if (!clientName) {
-                    errorMsg.textContent = "Merci de renseigner votre nom et prénom pour continuer.";
+                    errorMsg.textContent = t.errName;
                     errorBox.classList.remove('hidden');
                     fallbackBox.classList.add('hidden');
                     document.getElementById('client-name').focus();
                     return;
                 }
-
                 if (!brandName) {
-                    errorMsg.textContent = "Merci de renseigner le nom de votre marque.";
+                    errorMsg.textContent = t.errBrand;
                     errorBox.classList.remove('hidden');
                     fallbackBox.classList.add('hidden');
                     document.getElementById('brand-name').focus();
@@ -1660,40 +2476,44 @@
                 }
 
                 errorBox.classList.add('hidden');
+                const offerText = t.offerLabels[offerKey] || offerKey;
+                const durationText = t.durationLabels[durationKey] || durationKey;
 
-                // Construction du message WhatsApp structuré
                 const lines = [
-                    "🚀 *NOUVELLE COMMANDE — CRÉATIVE AD*",
-                    "Bonjour, je souhaite obtenir un devis personnalisé pour ma publicité vidéo IA :",
+                    t.waOrderHeader,
+                    t.waOrderIntro,
                     "",
-                    `👤 *Nom / Prénom :* ${clientName}`,
-                    `🏷️ *Marque :* ${brandName}`,
-                    `🔗 *Site / Boutique :* ${shopLink ? shopLink : "À partager sur WhatsApp"}`,
-                    `🎬 *Offre souhaitée :* ${offer} (Sur devis)`,
-                    `⏱️ *Durée souhaitée :* ${duration}`,
-                    `📝 *Détails sur le produit :* ${details ? details : "À définir ensemble"}`
+                    `${t.waLblName} ${clientName}`,
+                    `${t.waLblBrand} ${brandName}`,
+                    `${t.waLblShop} ${shopLink ? shopLink : t.waShopEmpty}`,
+                    `${t.waLblOffer} ${offerText}`,
+                    `${t.waLblDuration} ${durationText}`,
+                    `${t.waLblDetails} ${details ? details : t.waDetailsEmpty}`
                 ];
 
-                const encodedMessage = encodeURIComponent(lines.join("\n"));
-                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
                 fallbackLink.href = whatsappUrl;
                 fallbackBox.classList.remove('hidden');
                 showToast();
-
                 window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
             } catch (error) {
-                console.error("Erreur lors de la préparation WhatsApp :", error);
+                console.error("WhatsApp brief error:", error);
             }
         });
 
         // ============================================================
-        // 6. INITIALISATION AU CHARGEMENT COMPLET
+        // 8. INITIALISATION & RIDEAU CINÉMATIQUE
         // ============================================================
         window.onload = function () {
+            setLanguage(detectInitialLanguage(), true);
             initScrollObservers();
             initPointerEffects();
             initNeuralCanvas();
+
+            const preloader = document.getElementById('studio-preloader');
+            if (preloader) {
+                setTimeout(() => preloader.classList.add('is-done'), 550);
+            }
         };
     </script>
 </body>
