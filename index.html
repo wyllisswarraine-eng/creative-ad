@@ -1174,17 +1174,18 @@
                                 <span data-i18n="offer1Tag" class="px-3 py-1 rounded-full text-xs font-semibold bg-electric-400/15 text-electric-300 border border-electric-400/30">
                                     Démarrage Rapide
                                 </span>
-                                <span data-i18n="customQuoteBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
-                                    Sur devis
+                                <span data-i18n="offer1BadgeRight" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
+                                    1 vidéo
                                 </span>
                             </div>
 
                             <h3 data-i18n="offer1Title" class="font-display font-bold text-2xl text-white">
                                 Vidéo Test Découverte
                             </h3>
-                            <p data-i18n="customPricingLabel" class="mt-2 font-mono text-sm font-bold text-electric-400 uppercase tracking-wider">
-                                Tarif sur devis
-                            </p>
+                            <div data-i18n-html="offer1PriceHtml" class="mt-3">
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-400 block">À partir de</span>
+                                <span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-electric-300">250 €</span>
+                            </div>
                             <p data-i18n="offer1Desc" class="mt-3 text-sm text-slate-300 leading-relaxed">
                                 Idéal pour tester la puissance des publicités vidéo IA sur votre produit phare sans engagement.
                             </p>
@@ -1228,17 +1229,19 @@
                                 <span data-i18n="offer2Tag" class="px-3 py-1 rounded-full text-xs font-semibold bg-neon-500/25 text-neon-300 border border-neon-400/40">
                                     Scaling &amp; A/B Testing
                                 </span>
-                                <span data-i18n="customQuoteBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-gold-400/15 text-gold-400 border border-gold-400/40">
-                                    Sur devis
+                                <span data-i18n="offer2BadgeRight" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-gold-400/15 text-gold-400 border border-gold-400/40">
+                                    3 à 5 vidéos
                                 </span>
                             </div>
 
                             <h3 data-i18n="offer2Title" class="font-display font-bold text-2xl sm:text-3xl text-white">
                                 Pack Croissance E-commerce
                             </h3>
-                            <p data-i18n="customPricingLabel" class="mt-2 font-mono text-sm font-bold text-gold-400 uppercase tracking-wider">
-                                Tarif sur devis
-                            </p>
+                            <div data-i18n-html="offer2PriceHtml" class="mt-3">
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-300 block">À partir de</span>
+                                <span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-300">650 €</span>
+                                <span class="block text-xs font-mono text-slate-300 mt-1">Pack 3 vidéos : 650 € &bull; Pack 5 vidéos : 990 €</span>
+                            </div>
                             <p data-i18n="offer2Desc" class="mt-3 text-sm text-slate-200 leading-relaxed">
                                 Le format le plus rentable pour tester plusieurs angles marketing et scaler vos campagnes Meta &amp; TikTok Ads.
                             </p>
@@ -1281,17 +1284,18 @@
                                 <span data-i18n="offer3Tag" class="px-3 py-1 rounded-full text-xs font-semibold bg-neon-500/20 text-neon-300 border border-neon-400/35">
                                     Flux Continu
                                 </span>
-                                <span data-i18n="customQuoteBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
-                                    Sur devis
+                                <span data-i18n="offer3BadgeRight" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
+                                    Abonnement
                                 </span>
                             </div>
 
                             <h3 data-i18n="offer3Title" class="font-display font-bold text-2xl text-white">
                                 Partenariat Mensuel Agence
                             </h3>
-                            <p data-i18n="customPricingLabel" class="mt-2 font-mono text-sm font-bold text-neon-300 uppercase tracking-wider">
-                                Tarif sur devis
-                            </p>
+                            <div data-i18n-html="offer3PriceHtml" class="mt-3">
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-400 block">À partir de</span>
+                                <span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-neon-300 to-neon-400">990 €<span class="text-lg font-semibold text-slate-300">/mois</span></span>
+                            </div>
                             <p data-i18n="offer3Desc" class="mt-3 text-sm text-slate-300 leading-relaxed">
                                 Alimentez vos comptes publicitaires chaque mois avec un flux constant de nouvelles créatives IA gagnantes.
                             </p>
@@ -1453,9 +1457,9 @@
                                     <div class="relative">
                                         <select id="offer-select"
                                                 class="w-full appearance-none px-4 py-3.5 pr-10 rounded-xl bg-midnight-950/95 border border-white/15 text-white focus:outline-none focus:border-neon-400 focus:ring-2 focus:ring-neon-400/25 transition-all cursor-pointer">
-                                            <option value="test" data-i18n="optTest">Vidéo Test Découverte (Sur devis)</option>
-                                            <option value="growth" data-i18n="optGrowth" selected>Pack Croissance E-commerce (Sur devis)</option>
-                                            <option value="retainer" data-i18n="optRetainer">Partenariat Mensuel Agence (Sur devis)</option>
+                                            <option value="test" data-i18n="optTest">Vidéo Test Découverte (à partir de 250 €)</option>
+                                            <option value="growth" data-i18n="optGrowth" selected>Pack Croissance E-commerce (à partir de 650 €)</option>
+                                            <option value="retainer" data-i18n="optRetainer">Partenariat Mensuel Agence (à partir de 990 €/mois)</option>
                                         </select>
                                         <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -1699,9 +1703,13 @@
                 step3Foot: "🚀 Prêt à scaler vos campagnes e-commerce",
                 offersBadge: "Formules Sur Mesure",
                 offersTitle: "Choisissez votre formule créative",
-                offersSubtitle: 'Chaque marque a ses propres objectifs. Sélectionnez la formule adaptée et obtenez votre <strong class="text-white">devis personnalisé</strong> en quelques minutes sur WhatsApp.',
-                customQuoteBadge: "Sur devis",
-                customPricingLabel: "Tarif sur devis",
+                offersSubtitle: 'Des tarifs transparents adaptés à votre volume publicitaire. Choisissez votre formule et démarrez en quelques minutes sur <strong class="text-white">WhatsApp</strong>.',
+                offer1BadgeRight: "1 vidéo",
+                offer2BadgeRight: "3 à 5 vidéos",
+                offer3BadgeRight: "Abonnement",
+                offer1PriceHtml: '<span class="text-xs font-mono uppercase tracking-wider text-slate-400 block">À partir de</span><span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-electric-300">250 €</span>',
+                offer2PriceHtml: '<span class="text-xs font-mono uppercase tracking-wider text-slate-300 block">À partir de</span><span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-300">650 €</span><span class="block text-xs font-mono text-slate-300 mt-1">Pack 3 vidéos : 650 € &bull; Pack 5 vidéos : 990 €</span>',
+                offer3PriceHtml: '<span class="text-xs font-mono uppercase tracking-wider text-slate-400 block">À partir de</span><span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-neon-300 to-neon-400">990 €<span class="text-lg font-semibold text-slate-300">/mois</span></span>',
                 popularBadge: "★ Populaire • Recommandé",
                 offer1Tag: "Démarrage Rapide",
                 offer1Title: "Vidéo Test Découverte",
@@ -1713,7 +1721,7 @@
                 offer2Tag: "Scaling & A/B Testing",
                 offer2Title: "Pack Croissance E-commerce",
                 offer2Desc: "Le format le plus rentable pour tester plusieurs angles marketing et scaler vos campagnes Meta & TikTok Ads.",
-                offer2F1: "<strong>5 déclinaisons vidéo IA</strong> haute conversion",
+                offer2F1: "<strong>3 ou 5 publicités vidéo IA</strong> haute conversion",
                 offer2F2: "<strong>Hooks variés</strong> pour tester ce qui génère le meilleur ROAS",
                 offer2F3: "Optimisé <strong>9:16 1080p</strong> pour Meta Ads, Reels & TikTok",
                 offer2F4: "Sound design cinématographique & textes dynamiques",
@@ -1744,9 +1752,9 @@
                 labelShop: "Lien du site ou boutique",
                 phShop: "Ex : https://ma-boutique.com",
                 labelOffer: "Offre souhaitée",
-                optTest: "Vidéo Test Découverte (Sur devis)",
-                optGrowth: "Pack Croissance E-commerce (Sur devis)",
-                optRetainer: "Partenariat Mensuel Agence (Sur devis)",
+                optTest: "Vidéo Test Découverte (à partir de 250 €)",
+                optGrowth: "Pack Croissance E-commerce (à partir de 650 €)",
+                optRetainer: "Partenariat Mensuel Agence (à partir de 990 €/mois)",
                 labelDuration: "Durée souhaitée",
                 dur1Sub: "Format court",
                 dur2Sub: "Standard Ads",
@@ -1779,9 +1787,9 @@
                 waLblDetails: "📝 *Détails sur le produit :*",
                 waDetailsEmpty: "À définir ensemble",
                 offerLabels: {
-                    test: "Vidéo Test Découverte (Sur devis)",
-                    growth: "Pack Croissance E-commerce (Sur devis)",
-                    retainer: "Partenariat Mensuel Agence (Sur devis)"
+                    test: "Vidéo Test Découverte (à partir de 250 €)",
+                    growth: "Pack Croissance E-commerce (à partir de 650 €)",
+                    retainer: "Partenariat Mensuel Agence (à partir de 990 €/mois)"
                 },
                 durationLabels: {
                     "20s": "20 sec",
@@ -1870,9 +1878,13 @@
                 step3Foot: "🚀 Built to scale e-commerce campaigns",
                 offersBadge: "Tailored Packages",
                 offersTitle: "Choose Your Creative Package",
-                offersSubtitle: 'Every e-commerce brand has different goals. Pick your format and get a <strong class="text-white">custom quote</strong> in minutes on WhatsApp.',
-                customQuoteBadge: "Custom Quote",
-                customPricingLabel: "Custom pricing",
+                offersSubtitle: 'Transparent pricing tailored to your ad volume. Pick your package and kick off in minutes on <strong class="text-white">WhatsApp</strong>.',
+                offer1BadgeRight: "1 Video",
+                offer2BadgeRight: "3–5 Videos",
+                offer3BadgeRight: "Retainer",
+                offer1PriceHtml: '<span class="text-xs font-mono uppercase tracking-wider text-slate-400 block">Starting at</span><span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-electric-300">$290</span>',
+                offer2PriceHtml: '<span class="text-xs font-mono uppercase tracking-wider text-slate-300 block">Starting at</span><span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-300">$750</span><span class="block text-xs font-mono text-slate-300 mt-1">3-Video Pack: $750 &bull; 5-Video Pack: $1,150</span>',
+                offer3PriceHtml: '<span class="text-xs font-mono uppercase tracking-wider text-slate-400 block">Starting at</span><span class="font-display font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-neon-300 to-neon-400">$1,150<span class="text-lg font-semibold text-slate-300">/mo</span></span>',
                 popularBadge: "★ Most Popular • Recommended",
                 offer1Tag: "Fast Test",
                 offer1Title: "Discovery Test Video",
@@ -1884,7 +1896,7 @@
                 offer2Tag: "Scaling & A/B Testing",
                 offer2Title: "E-commerce Growth Pack",
                 offer2Desc: "The highest-ROI pack to test multiple marketing angles and scale your Meta & TikTok ad accounts.",
-                offer2F1: "<strong>5 high-converting AI video variations</strong>",
+                offer2F1: "<strong>3 or 5 high-converting AI video ads</strong>",
                 offer2F2: "<strong>Multiple hooks</strong> to identify your highest-ROAS winner",
                 offer2F3: "Optimized <strong>9:16 1080p</strong> for Meta Ads, Reels & TikTok",
                 offer2F4: "Cinematic sound design & dynamic captions",
@@ -1915,9 +1927,9 @@
                 labelShop: "Store / Website URL",
                 phShop: "e.g., https://yourbrand.com",
                 labelOffer: "Selected Package",
-                optTest: "Discovery Test Video (Custom Quote)",
-                optGrowth: "E-commerce Growth Pack (Custom Quote)",
-                optRetainer: "Monthly Agency Retainer (Custom Quote)",
+                optTest: "Discovery Test Video (starting at $290)",
+                optGrowth: "E-commerce Growth Pack (starting at $750)",
+                optRetainer: "Monthly Agency Retainer (starting at $1,150/mo)",
                 labelDuration: "Preferred Format",
                 dur1Sub: "Short & punchy",
                 dur2Sub: "Standard Ads",
@@ -1950,9 +1962,9 @@
                 waLblDetails: "📝 *Product details:*",
                 waDetailsEmpty: "To discuss together",
                 offerLabels: {
-                    test: "Discovery Test Video (Custom Quote)",
-                    growth: "E-commerce Growth Pack (Custom Quote)",
-                    retainer: "Monthly Agency Retainer (Custom Quote)"
+                    test: "Discovery Test Video (starting at $290)",
+                    growth: "E-commerce Growth Pack (starting at $750)",
+                    retainer: "Monthly Agency Retainer (starting at $1,150/mo)"
                 },
                 durationLabels: {
                     "20s": "20 sec",
